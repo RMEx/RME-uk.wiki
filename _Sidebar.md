@@ -1,7 +1,7 @@
 #RPG Maker Extender
 
 * [Home](Home)  
-* [Contribuer au projet](Contribuer-au-projet)  
+* [Contribute to the project](Contribute-to-the-project)  
 
 ##[Documentation](http://rmex.github.io/RMEDoc/)  
 
@@ -10,50 +10,50 @@
 **Introduction**
 
 * [Installation](Installation)
-* [Mise à jour](Mise-à-jour)
+* [Updates](Updates)
 
 **Syntaxe revisitée**
 
-*  [Variables et interrupteurs](Variables-et-interrupteurs) 
-*  [Interrupteurs locaux et variables locales](Interrupteurs-locaux-et-variables-locales)
-*  [Labels et labels locaux](Labels-et-labels-locaux)
-*  [Affichage dans les messages](Affichage-dans-les-messages)
+*  [Switches and variables](Switches-and-variables) 
+*  [Local switches and local variables](Local-switches-and-local-variables)
+*  [Tags and local tags](Labels-et-labels-locaux)
+*  [Displaying informations in messages](Displaying-informations-in-messages)
 
 **Commandes**
 
-*  [Principe des commandes](Principe-des-commandes)
- * [Valeur de retour des commandes](Retour-de-commandes)
+*  [Commands principles](Commands-principles)
+ * [Valeur de retour des commandes](Commands-feedback)
 *  [Liste des commandes RME](http://rmex.github.io/RMEDoc)
 *  [Comparatif RME - EventExtender4](https://github.com/RMEx/RME/blob/master/ee4_report.tsv)
 
 **Evènements enrichis**
 
-*  [Evènements relatifs aux cartes](Evènements-relatifs-aux-cartes)
-*  [Déclencheurs personnalisés](Déclencheurs-personnalisés)
-*  [Déclencheurs en combat](Déclencheurs-en-combat)
-*  [Sélecteurs d'évènements](Sélecteurs-d'évènements)
-*  [Micro Evènements](Micro-Evènements) 
+*  [Maps related events](Maps-related-events)
+*  [Custom triggers](Custom-triggers)
+*  [Triggers in battle](Triggers-in-battle)
+*  [Events selectors](Sélecteurs-d'évènements)
+*  [Micro events](Micro-events) 
 
 **Outillage avancé**
 
-* [Bases de données extensibles](Base-de-données-extensible)
- *  [Définitions de profils et couleurs pour l'afficheur de textes à l'écran](Définitions-de-profils-et-couleurs-pour-l'afficheur-de-textes-à-l'écran)
+* [Bases de données extensibles](Extendable-database)
+ *  [Colours and profiles definitions for the onscreen text displayer](Colours-and-profiles-definitions-for-the-onscreen-text-displayer)
 
 ---  
 
 **Exemples d'utilisation de RME**
 
-* [Créer des jauges simples](Créer-des-jauges-simples)
-* [Créer des jauges en combat](Créer-des-jauges-en-combat)
-* [Créer un QuickTime Event facilement](Création-d'un-QTE)
-* [Un mini système multi-agent](Un-mini-système-multi-agents)
-* [Un système de saisie de nom custom](Système-de-saisie-de-nom-personnalisée)
-* [Le passeur d'écran titre](Le-Passeur-d'écran-titre)
+* [Create basic gauges](Create-basic-gauges)
+* [Create gauges in battle](Create-gauges-in-battle)
+* [Créer un QuickTime Event facilement](QTE's-creation)
+* [Un mini système multi-agent](A-minimalist-multi-agents-system)
+* [Un système de saisie de nom custom](Custom-names-typing-system)
+* [Le passeur d'écran titre](Titlescreen's-skipper)
 
 ---  
 
 **Pour les scripteurs**
 
 * [Classes et modules](https://github.com/RMEx/RME/blob/master/doc/Classes%20et%20modules.md)
-* [Les composantes de RPG Maker Extender](Les-composantes-de-RPG-Maker-Extender)
-* [Explication des délégations et des externalisations](Explication-des-délégations-et-des-externalisations)
+* [RPG Maker Extender componants](RPG-Maker-Extender-componants)
+* [Delegations and externalisations explanations](Delegations-and-externalisations-explanations)

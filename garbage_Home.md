@@ -25,44 +25,44 @@ Cependant, les utilisateurs de l'EventExtender y verront de très grandes simili
 
 *    **Syntaxe revisitée**
 
-     *  [Variables et interrupteurs](Variables-et-interrupteurs) 
-     *  [Interrupteurs locaux et variables locales](Interrupteurs-locaux-et-variables-locales)
-     *  [Labels et labels locaux](Labels-et-labels-locaux)
-     *  [Affichage dans les messages](Affichage-dans-les-messages)
+     *  [Switches and variables](Switches-and-variables) 
+     *  [Local switches and local variables](Local-switches-and-local-variables)
+     *  [Tags and local tags](Labels-et-labels-locaux)
+     *  [Displaying informations in messages](Displaying-informations-in-messages)
 
 *    **Commandes**
 
      > Cette partie est probablement le cœur de RME, il est réellement conseillé de survoler, au moins une fois, toutes les commandes disponibles dans RME, pour savoir laquelle utiliser dans quel contexte.
 
-     *  [Principe des commandes](Principe-des-commandes)
-         * [Valeur de retour des commandes](Retour-de-commandes)
+     *  [Commands principles](Commands-principles)
+         * [Valeur de retour des commandes](Commands-feedback)
      *  [Liste des commandes RME](https://github.com/RMEx/RME/blob/master/doc/__command_list.md)
      *  [Comparatif RME - EventExtender4](https://github.com/RMEx/RME/blob/master/ee4_report.tsv)
 
 *    **Evènements enrichis**
 
      > Une grande partie de ces composantes n'est pas existante dans l'EventExtender
-     *  [Evènements relatifs aux cartes](Evènements-relatifs-aux-cartes)
-     *  [Déclencheurs personnalisés](Déclencheurs-personnalisés)
-     *  [Déclencheurs en combat](Déclencheurs-en-combat)
-     *  [Sélecteurs d'évènements](Sélecteurs-d'évènements)
-     *  [Micro évènements](Micro-Evènements) 
+     *  [Maps related events](Maps-related-events)
+     *  [Custom triggers](Custom-triggers)
+     *  [Triggers in battle](Triggers-in-battle)
+     *  [Events selectors](Sélecteurs-d'évènements)
+     *  [Micro évènements](Micro-events) 
 
 *    **Outillage avancé**
 
      > Cette partie propose les fonctionnalités avancées de RME, et donc, par extension, un peu plus complexe
 
-     * [Bases de données extensibles](Base-de-données-extensible)
-       *  [Définitions de profils et couleurs pour l'afficheur de textes à l'écran](Définitions-de-profils-et-couleurs-pour-l'afficheur-de-textes-à-l'écran)
+     * [Bases de données extensibles](Extendable-database)
+       *  [Colours and profiles definitions for the onscreen text displayer](Colours-and-profiles-definitions-for-the-onscreen-text-displayer)
 
 *    **Exemples d'utilisation de RME**
 
      > Petits cas de figure, associés à leurs tutoriels, sur des usages directs de RME
 
-     * [Créer des jauges simples](Créer-des-jauges-simples)
-     * [Créer des jauges en combat](Créer-des-jauges-en-combat)
-     * [Créer un QuickTime Event facilement](Création-d'un-QTE)
-     * [Un mini système multi-agent](Un-mini-système-multi-agents)
+     * [Create basic gauges](Create-basic-gauges)
+     * [Create gauges in battle](Create-gauges-in-battle)
+     * [Créer un QuickTime Event facilement](QTE's-creation)
+     * [Un mini système multi-agent](A-minimalist-multi-agents-system)
 
 ###Pour les scripteurs
 
@@ -71,6 +71,6 @@ Cette partie des ressources concerne surtout les programmeurs désireux d'étend
 *    > La documentation des composantes de RME tente d'être exhaustive, cependant, c'est beaucoup de travail, c'est pour ça que lorsque nous implémentons quelque chose de cool, comme les délégate par exemple, nous lui dédierons une page !
 
      [Accès à la documentation](https://github.com/RMEx/RME/blob/master/doc/README.md#rme--rpg-maker-extender)
-*    [Les composantes de RPG Maker Extender](Les-composantes-de-RPG-Maker-Extender)
-*    [Explication des délégations et des externalisations](Explication-des-délégations-et-des-externalisations)
-*    [Contribuer au projet](Contribuer-au-projet)
+*    [RPG Maker Extender componants](RPG-Maker-Extender-componants)
+*    [Delegations and externalisations explanations](Delegations-and-externalisations-explanations)
+*    [Contribute to the project](Contribute-to-the-project)

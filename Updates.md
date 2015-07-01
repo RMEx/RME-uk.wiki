@@ -2,7 +2,7 @@ RME est un script qui évolue, il peut toujours y avoir des mises à jour pour a
 
 Tout comme l'[installation](installation), les mises à jour sont très rapides à effectuer avec [RMEBuilder](http://rmex.github.io/RMEBuilder/).
 
-##Mise à jour de RME avec RMEBuilder
+##Updates de RME avec RMEBuilder
 
 **1)** Lancez RMEBuilder  
 > Au lancement de RMEBuilder, la console vous prévient quand une mise à jour est disponible.

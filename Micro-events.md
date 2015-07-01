@@ -1,7 +1,7 @@
 > **Attention**, cette feature a été complètement revue. N'hésitez pas à relire entièrement cette page.
 
 **Nuki a dit :**
-> Si je devais donner mon avis sur la plus grosse et la plus cool des nouveautés de RME, je pense que ce serait sans aucun doute celle-ci. Bien qu'elle soit l'issue d'une fusion entre tout ce que vous avez pu lire dans les pages précédentes (Déclencheurs personnalisés, commandes et sélecteurs), les micro-évènements vous permettront d'économiser un nombre assez important d'évènements en processus parallèle, tout en gagnant en performance ! 
+> Si je devais donner mon avis sur la plus grosse et la plus cool des nouveautés de RME, je pense que ce serait sans aucun doute celle-ci. Bien qu'elle soit l'issue d'une fusion entre tout ce que vous avez pu lire dans les pages précédentes (Custom triggers, commandes et sélecteurs), les micro-évènements vous permettront d'économiser un nombre assez important d'évènements en processus parallèle, tout en gagnant en performance ! 
 
 ## Exécuter des portions d'évènements dans certains contextes
 L'idée qui ressort d'un Micro-évènement est de permettre de n'exécuter des portions d'évènements que sous certaines conditions ! Par exemple, je voudrais que chaque fois que je clique sur un évènement, on affiche (au moyen de `p "lol"`) "lol" dans la console. Une solution serait de faire un évènement en processus parallèle avec une boucle etc. Et il faudrait répéter ce code si on veut ce comportement pour plusieurs évènements. Avouez que ce n'est pas très commode. 
@@ -54,7 +54,7 @@ Il est évident que la commande `unbind` permet de délier un Micro-évènement.
 ### Construire vos propres déclencheurs
 
 *    Le nom de déclencheur est obligatoire pour pouvoir supprimer l'évènement via la commande `unbind`. 
-*    Le `trigger` est identique aux [déclencheurs personnalisés](Déclencheurs-personnalisés), si ce n'est que la variable `id` permet de travailler sur l'évènement courant. 
+*    Le `trigger` est identique aux [déclencheurs personnalisés](Custom-triggers), si ce n'est que la variable `id` permet de travailler sur l'évènement courant. 
 
 ## Conclusion
 Même si l'usage des Micro-évènements peut paraître très complexe, je suis intimement convaincu qu'ils sont un véritable plus pour faciliter l'Event-Making, tout en proposant un véritable gain de performance (car ils sont plus légers à exécuter que des évènements en processus parallèles).  
