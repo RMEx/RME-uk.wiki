@@ -1,27 +1,28 @@
-Il existe plusieurs manière de contribuer. Elles sont toutes les bienvenues. N'ayez surtout pas peur de le faire si le projet vous intéresse.
+They are many ways to contribute to the projet. They are all warmly welcome.
+Don't hesitate if you find the project interesting.
 
-# Contribuer sans être programmeur
-Il ne faut pas spécialement avoir des compétences en programmation. En effet, vous pouvez tester les commandes et envoyer un feedback au moyen de [cette section](https://github.com/RMEx/RME/issues). Vous pouvez créer une nouvelle issue pour des commandes que vous auriez testé (et dire si elles sont valides) ou pour des bogues découverts (ou même pour des fautes d'orthographe à corriger). Les issues peuvent être en français, en anglais ou en néérlandais.
+# Contributing without being a scripter
+You don't have to be especially skilled in programming. In fact, as long as you are able to test commands et send us your feedbacks through [this section](https://github.com/RMEx/RME/issues), this will help us. You can create a new issue for commands that you have tested (and tell whether they are valid or not) or if you have find out bugs (even for spelling mistakes). Issues can be written in french, english or dutch.
 
-## Construction des issues
-Cette forme n'est pas "obligatoire", mais est conseillé pour minimiser les pertes de temps, il y a biensur d'autre cas non pris en compte dans ce rappel, nous faisons confiance à votre jugement:
+## Writing an issue
+This way of writing is not mandatory, but advised to minimize loss of time. Of course, some cases are not told here, we have got confidence in your judgement to determine what is best:
 
-*   Plusieurs fonctions testées et valides.
-    > En général, il n'est pas nécéssaire de faire une issue par nouvelle commande testé. On peut tout à fait en faire une pour un nombre variable (par exemple toutes les 10 commandes testées) de commande.
+*   Several tested and validated commands.
+    > Overall, it is not necessary to make an issue for each tested command. It is absolutely possible to make one issue for a variable number of tested commands (for instance, every 10 tested commands).
 
-*   Un bogue découvert
-    > En général on préférera n'avoir qu'une seule issue par bogue, pour savoir définir facilement une priorité.
+*   Bug detection
+    > As opposed to tested and validated commands, we will prefer here to have one issue for each detected bug. It will help us to define priority between bugs.
 
-*   Une demande de features
-    > Si vous estimez qu'il manque une fonction, un outil, vous pouvez créer une issue pour en parler.
+*   Features request
+    > If you think that the project lacks of a command or a tool, create an issue to speak about it.
 
-# Contribuer en tant que programmeur
-Vous pouvez évidemment corriger des bogues, en soumettant des "pull requests". Vous pouvez aussi construire vos propres fonctionnalités et les soumettre.
+# Contributing as a scripter
+You can obviously help us to fix bugs, through submitting "pull requests". You can also implement your own commands and submit them to us.
 
-*   Toute commande ajoutée doit respecter la logique du module Commande
-*   Toute commande ajoutée doit être documentée
-*   Si une fonctionnalité expérimentale est ajoutée, elle doit l'être dans le fichier Incubator.rb
+*   Every added command has to respect the logic of Command's module
+*   Every added command has to be documented
+*   If an experimental feature is added, it has to be written in the Incubator.rb file.
 
-Consulter également : [Wiki:Index:Pour les scripteurs](https://github.com/RMEx/RME/wiki#pour-les-scripteurs)
+Read also : [Wiki:Index:For the scripters](https://github.com/RMEx/RME/wiki#for-the-scripters)
 
-> Ce fichier sera complété.
+> This file will be completed.
