@@ -1,1 +1,1 @@
-[Retourner à l'index du Wiki](Home)
+[Head back to wiki's index](Home)
