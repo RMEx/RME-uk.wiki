@@ -1,79 +1,80 @@
-Les QuickTimeEvent, ou **QTE**, consistent à limiter le joueur dans ses actions. Par exemple, un QTE peut être une succession de touches à presser dans un bon ordre.
+Quick Time Events, or **QTE**, are a way to limit players' actions. Usually, a QTE consists in a series of keys that the user has to press in the correct order.
 
-RME dispose d'une commande très simple pour faciliter la création de QTE :
+RME provides a handy command to make QTE's creation easier:
 
 ##### [qte(key, time, *strict)](https://github.com/RMEx/RME/blob/master/doc/command_standard.md#qtekey-time-strict)
 
-> Attend la saisie d'une touche pendant une durée donnée. La commande renvoie true si la touche a été saisie, false sinon.
+> Waits the trigger of a key, during a certain period of time. The command returns true if the correct key has been triggered, false otherwise.
 
 
-> Nom|Type|Description
+> Name|Type|Description
 --- | --- | ---
-`key`|`Symbol`|Touche qu'il faut presser avant la fin
-`time`|`Fixnum`|Durée
-`*strict`|`Boolean`|Difficulté, si elle vaut true, aucune erreur admise, sinon erreurs admises. Par défaut vaut true;
+`key`|`Symbol`|Key that the player has to press before the period's end
+`time`|`Fixnum`|Period
+`*strict`|`Boolean`|Hardness, if this equals true, no mistake accepted, otherwise mistakes are allowed. By default this equals true.
 
-Concrètement, lorsque cette commande est appelée, on attendra la saisie de la touche dans le temps imparti. Par exemple :
+Concretely, when this command is called, we wait the key's triggering until the alloted time ends. For instance:
 
 ![QTEA](http://www.biloucorp.com/BCW/Nuki/RME/QTEA.png)
 
-Au déclenchement de l'évènement, attendra 60 frames. Si avant les 60 frames, le joueur appuie sur une autre touche que la touche `:A` (par défaut : `shift`), l'évènement affichera "Vous avez perdu". Si le temps est écoulé avant que le joueur ait pu appuyer sur la touche `:A`, l'évènement affichera aussi "Vous avez perdu", par contre, si le joueur appuie sur la bonne touche avant le temps imparti, l'évènement affichera "vous avez gagné".
+When the event starts, we will wait 60 frames. During these 60 frames, if the player presses a key which is not `:A` (by default, this key is set as : `:shift`), the event will display "Vous avez perdu". This same message will be displayed if the player has not pressed any key during these 60 frames. On the other side, if the key `:A` is indeed pressed before time runs out, the event will display "Vous avez gagné".
 
-Si l'attribut `strict` avait été mis à `false`, le joueur aurait eu le droit de faire des fautes durant le temps imparti. Cependant, je préfère les QTE où l'on n'a pas droit à l'erreur !
+If the `strict` attribute has been set to `false`, the player will have the opportunity to make several mistakes during the elapsed time. However, we prefer QTE where no mistakes are admitted !
 
-## Exemple avec affichage d'image
-Voici un exemple de QTE avec affichage d'image :
+## Pictures' displaying example
+Here is an QTE's example in which several pictures are displayed:
 
 ![QTEA](http://www.biloucorp.com/BCW/Nuki/RME/QTEB.png)
 
-Concrètement, on affiche une image (qui correspond au caractère à afficher, moi ici, je n'utilise que des flèches). On le fait se déplacer (je fais un zoom) de la durée du QTE, et ensuite on vérifie le QTE, et on répète cette opération pour tous les éléments de la combinaison à vérifier. J'utilise des étiquettes pour ne dire qu'une fois si on a échoué ou non. (Ce QTE est très dur car je n'ai mis que 20 frames de délai !)
+Technically, we show a picture (which corresponds here to the arrow key that we want the player to press). Obviously, we are able to move the picture (here we have zoomed it) for 20 frames, QTE's duration (but you can define a different one than the QTE's, the choice is all yours). Then comes the QTE's definition (as previously seen) whose we will check the validity to do specific actions. Finally, we will repeat this operation for each combination's element to check. We have used tags here to jump to the "You have lost" message, if the player has failed at least one time.
+(By the way, this QTE is really hard to achieve because there is only a window of 20 frames to see, understand and press the correct key !)
 
-Il faudrait évidemment effacer l'image 1 une fois que le QTE est fini.
+It will obviously be better to erase the picture n°1, once the QTE is done.
 
-## Génération de combinaison
-Cette dernière manière est tout de même peu pratique ! En effet, imaginons que nous ayons 250 actions dans notre QTE ! Nous allons voir une autre commande très pratique :
+## Combination's generation
+This last way of describing series of QTE is quite not user-friendly ! In fact, let's imagine that we have 250 actions in our QTE, it will be a real pain to describe them all. Let's see a new command that will be handy in such cases:
 
 
 ##### random_combination(len, *keys)
 
-> Renvoie une combinaison (tableau itérable) aléatoire de la taille spécifiée en argument, composée des paramètres des touches passées en arguments. (par exemple : random_combination(5, :UP, :DOWN, :LEFT, :RIGHT ) )
+> Returns a random combination (as an iterable array) of the given length (`len`). It is as well composed of the list of keys passed as parameters (`*keys`). For instance: `random_combination(5, :UP, :DOWN, :LEFT, :RIGHT ).
 
 
-> Nom|Type|Description
+> Name|Type|Description
 --- | --- | ---
-`len`|`Fixnum`|Args description
-`*keys`|`Argslist`|Liste des touches pouvant constituer la combinaison
+`len`|`Fixnum`| Number of combination to generate
+`*keys`|`Argslist`|List of keys that can compose the combination
 
-Il s'agit d'un tableau, [pour ceux qui ne s'en souviennent pas, on peut parcourir des tableaux dans RME](https://github.com/RMEx/RME/wiki/Commands-feedback#acc%C3%A9der-%C3%A0-un-%C3%A9l%C3%A9ment-dun-tableau). Concrètement, il suffit de générer une combinaison, dans une variable par exemple, et de parcourir cette combinaison en affichant l'image correspondante. Démonstration :
+As stated, this command returns an array [for those who don't remember it, we can iterate over arrays in RME](https://github.com/RMEx/RME/wiki/Commands-feedback#acc%C3%A9der-%C3%A0-un-%C3%A9l%C3%A9ment-dun-tableau). Technically, you generate the combination (in a variable for instance), and then iterate over it to display the corresponding picture. Demonstration:
 
 ![QTEA](http://www.biloucorp.com/BCW/Nuki/RME/QTEC.png)
 
-Concrètement, on génère une combinaison aléatoire que l'on parcourt. Ce qui permet de générer rapidement des QTE à taille variable !
+We generate a random combination on which we iterate. This allows us to create QTE of variable length, very quickly !
 
-## QTE Infini
-Faire un QTE infini fonctionne presque exactement de la même manière, sauf qu'il ne faut pas se soucier de l'itérateur. Pour ça on se sert de la commande :
+## Infinite QTE
+Creating a potentially infinite QTE works exactly the same way as generating random combination, excepting the fact that you don't have to care about the iterator. To generate such QTE, we use the following command:
 
 ##### pick_random(*elts)
 
-> Renvoie un élément au hasard du tableau (ou de la liste d'argument)
+> Returns an element randomly taken in the array (or the argument's list)
 
 
-> Nom|Type|Description
+> Name|Type|Description
 --- | --- | ---
-`*elts`|`ArgsList`|éléments dans lesquels piocher un élément aléatoire. Soit pick_random(a, b, c, d...etc.) soit pick_random([a,b,c,d...etc])
+`*elts`|`ArgsList`|Elements in which a random element will be picked. Whether pick_random(a, b, c, d...etc.), whether pick_random([a,b,c,d...etc]).
 
-Par exemple :
+For instance:
 
 ![QTEA](http://www.biloucorp.com/BCW/Nuki/RME/QTED.png)
 
-On génère l'élément de la combinaison à chaque passage dans la boucle.
+We generate a combination's element at each loop's iteration.
 
-## Rendu en GIF
+## How it looks like in game
 
-Voici un petit rendu (trop lourd) des deux derniers exercices :
+Here is an example showing what the two last exercices look like in game:
 
 ![QTEA](http://www.biloucorp.com/BCW/Nuki/RME/QTEE.gif)
 
-## Touches autorisées
+## Authorized keys
 
-Toutes les touches décrites [ici](https://github.com/RMEx/RME/blob/master/doc/Devices__Keyboard.md#deviceskeyboard) sont autorisées. Cependant, je conseille de n'utiliser que celles de RPGMaker (c'est à dire :A, :C, :B, :UP, :DOWN, :LEFT, :RIGHT, :X, :Y, :Z, :L, :R ) car ce sont des touches pouvant être paramétrées par l'utilisateur.
+All keys described [here](https://github.com/RMEx/RME/blob/master/doc/Devices__Keyboard.md#deviceskeyboard) are allowed to use. However, we recommand to only use the ones used by RPGMaker (__i.e:__ `:A`, `:C`, `:B`, `:UP`, `:DOWN`, `:LEFT`, `:RIGHT`, `:X`, `:Y`, `:Z`, `:L`, `:R`) because these are keys that the player can configure.
