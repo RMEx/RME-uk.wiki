@@ -1,8 +1,9 @@
-Comme les variables sont affichables dans les messages, il est aussi possible d'afficher les labels, les labels locaux et évidemment les variables locales. Pour ce faire, il suffit de précéder leur appel par `\`. Exactement comme pour les variables normales. Par exemple 
+As variables are displayable in text messages, it is also possible to display local variables, tags and local tags. To do so, you only have to prefix their call with the backslash symbol ('\'). Exactly the same way that you are doing with regular variables.
+For instance:
 ```ruby
-Afficher_message "Hey, la variable locale n°5 de l'événement n°2
-                  de la map n°1 est égale à \SV[1,2,5], sans déconner !
-                  Même que le label :salut vaut : \L[:salut] !"
+>Text: "Hey, in the map n°1, the local variable n°5 of the event n°2
+			 equals \SV[1,2,5], no kiding !
+			 As well, the tag :hello equals: \L[:hello] !"
 ```
 
-Comme dans un appel de script, vous pouvez spécifier partiellement les arguments pour les éléments locaux. 
+As if you were doing a script call, you can partially specify arguments for local elements.
