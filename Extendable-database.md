@@ -1,37 +1,39 @@
-Une des choses les plus "limitées" de RPGMaker est la base de données. En effet, on ne peut pas créer de nouveaux champs ni de nouvelles tables. On ne peut qu'ajouter des enregistrements dans les structures déjà prévues. Dans l'idéologie générale de RME, nous avons implémenté un système de base de données extensible à souhait.
+One of the most limited thing in RPGMaker is database. In fact, we are not able to create new fields or tables. We are only able to add recordings in already defined structures. RME's philosophy is to extend RPGMaker, hence our will to make an extensible database system capable of fulfilling any needs.
 
-## Un peu de terminologie
-Pour être sur la même longueur d'onde, voici un résumé du vocabulaire que l'on utilisera dans cette section.
+## A bit of terminology
+To be both you and us on the same wavelength, here is some vocabulary that we will use in this section.
 
-*   Une **table** est une structure de données dotée de caractéristiques
-*   Un **champ** est une caractéristique de tables
-*   Un **enregistrement** est une entrée dans la base de données
-*   Une **clé primaire** est un champ qui sert à l'indexation des enregistrements
-*   Un type est un domaine de restriction d'une table (mais c'est plus optionnel de le savoir;))
+*   A **table** is a structure which holds a bunch of data, it consists of fields and records
+*   A **field** (also known as column) is a set of data values contained in a table, and which all share the same type
+*   A **record** (also known as row) is an entry in the table
+*   A **primary key** is a field used to identify a record from another and thus permits to indexate records
+*   A type is a table's domain restrictions (but that is optionnal to know ;))
 
-Par exemple, dans la base de données de RPGMaker, voici un exemple de à quoi correspondent ces mots :
+Here's is an example showing what these words refer to in RPGMaker's database:
 
-![bddRM](http://biloucorp.com/BCW/Nuki/RME/db.png)
+![RPGMaker Database](http://biloucorp.com/BCW/Nuki/RME/db.png)
 
-Et comme vous pouvez le voir, alors que l'on peut ajouter autant d'enregistrements que l'on veut, on ne peut pas altérer la structure d'une table.
+As you can see, we are able to add records to the database, but we can't alter its structure.
 
-## Deux types de base de données ajoutées
-Deux bases de données ont été ajoutées à RME. La première est un complément de la base de données native, elle permet de décrire des données statiques, qui ne changeront pas en cours de jeu. La seconde est une base de données dynamique, qui elle est vide au lancement du jeu et est remplie en cours de jeu (et sauvegardée lors des sauvegardes). Typiquement, la base de données statique permet de décrire des nouvelles structures de données et la base de données dynamique des inventaires. La procédure de création de table est presque identique pour les deux bases de données.
+## Two database types added
+Two databases have been added with RME. The first one is an extension of the initial RPGMaker database. It allows you to describe static data (these data won't mutate during the game, like constants). The second one is a dynamic database. This last one is empty at game's launch and will be filled during the game (and saved when player saves his progression). Typically, the static database allows you to describe new data structures while the dynamic one use these data structures to store the data corresponding to a peculiar game session.
+The creation's process of these two databases is quite identical.
 
-### Des champs typés
-Les champs de la base de données sont typés. Ce qui veut dire qu'à l'exécution du jeu, la base de données vérifie leur validité (dans la mesure du possible). Par contre, il est nécessaire d'exprimer ces champs.
+### Typed fields
+Database's fields are typed. It means that when the game starts, the database checks their validity (if possible). So it is mandatory to express the type of these fields.
 
-### Création d'une table
-En règle générale, la création d'une table se fait dans l'éditeur de script. J'ai pris l'habitude de réserver un champ de script libre en dessous des composants de RME dans lequel j'écris toutes mes tables. La description d'une table est de cette sorte :
+### Table's creation
+Usually, table's creation is done through the script's editor. We've taken the habit to reserve a range of "free scripts" under the RME's scripts, where we freely write the declaration of our tables.
+Here is how we describe a table:
 
 ```ruby
-class NomDeLaTable < TypeDeLaTable
-  pk type :champ_cle_primaire
-  type :un_autre_champ
-  type :encore_un_autre_champ
+class TableName < TableType
+  pk type :primary_key_field
+  type :another_field
+  type :yet_another_field
 end
 ```
-La ligne `type :quelqchose`, type est à remplacer par le type désiré. Par exemple, pour représenter la description d'une quête dans la base de données statique on pourrait proposer ce schéma :
+In `type :some_field`'s line, you have to replace `type` with the desired type (such as boolean, integer or string). For instance, this is how we can describe a Quest in the static database.
 
 ```ruby
 class Quest < Static::Table
@@ -43,7 +45,7 @@ class Quest < Static::Table
 end
 ```
 
-Et pour sa version dynamique :
+And as far as we want to know if the Quest is whether finished or not during the game, we will represent quests like that in the dynamic database:
 
 ```ruby
 class Game_Quest < Dynamic::Table
@@ -51,56 +53,56 @@ class Game_Quest < Dynamic::Table
     boolean :finished
 end
 ```
-Où la clé primaire serait l'id de la Quête représenté statiquement.
-Chaque champ doit impérativement être typé pour qu'à chaque insertion, il y ait une conversion dans le bon type (si possible).
+Where the primary key is the Quest's id, as described in the static Quest table.
+Every field has to be typed in order to be converted when a value is inserted.
 
-####A propos de la clé primaire
-La clé primaire correspond à l'index d'un enregistrement. Elle doit donc toujours impérativement être définie (et à l'insertion nous verrons qu'elle doit toujours être unique !)
+#### About the primary key
+The primary key represents the index of a record. It is unique and that is the data which allows us to clearly and objectively identify one record from another. Hence it is absolutely compulsory to define it !
 
-####Survol des types possibles
-Les types sont une petite coquetterie (mise en place par éthique et morale !) qui permettent plus de fiabilité dans la réalisation d'une base de données. Avant de se lancer dans la création d'une table, il est donc nécéssaire de bien réfléchir à son système de type :)
+#### List of already defined types
+Types are a little fancy thing (implemented for ethical reasons !) which allows to improve a database's reliability. Before heading to a table's creation, it is highly recommended to think about the types that you will use :
 
-*    `integer` type qui représente les nombre entiers
-     * _Autre nom_ : `int` `natural` `fixnum`
+*    `integer` type which represents integers
+     * _Other names_ : `int` `natural` `fixnum`
 
-*    `float` type qui représente les nombres à virgule
-     * _Autre nom_ : `double` `real` `numeric`
+*    `float` type which represents floating values (approximation of real numbers)
+     * _Other names_ : `double` `real` `numeric`
 
-*    `string` type qui représente les textes
-     * _Autre nom_ : `text` `raw`
+*    `string` type which represents text (sequence of characters)
+     * _Other names_ : `text` `raw`
 
-*    `boolean` type qui représente les booléens (true ou false)
-     * _Autre nom_ : `bool` `switch`
+*    `boolean` type which represents boolean values (true ou false), just like RPGMaker switches
+     * _Other names_ : `bool` `switch`
 
-*    `poly` type qui représente une donnée RGSS/Ruby quelconque (donc un affreux type qui peut prendre n'importe quel type... beurk)
-     * _Autre nom_ : `polymorphic` `script` `rgss`
+*    `poly` type which represents any RGSS/Ruby data (an ugly type which can mutates in any types... yuck)
+     * _Other names_ : `polymorphic` `script` `rgss`
 
-#####Types issus du RGSS
-Les types du RGSS sont un petit peu particuliers, car ils stockent juste l'ID d'un élément de la base de données originale et lorsque on les appelle, ils donnent l'objet Ruby s'y référant. (C'est un outil pratique pour faire des relations avec la base de données de RM de manière propre)
+##### Types declared in the RGSS
+RGSS types are a little bit curious because they only store the ID of a former database's element but when you call them, the refering Ruby object is given. (That's an handy tool to make clean relations between the RPGMaker database and your custom ones)
 
-*    `actor` type qui représente un actor (un héros)
-*    `klass` type qui représente les classes de personnages
-*    `item` type qui représente les objets
-*    `weapon` type qui représente les armes
-*    `armor` type qui représente les armures
-*    `enemy` type qui représente les ennemis
-*    `troop` type qui représente les groupes d'ennemis
-*    `state` type qui représente les états
-*    `animation` type qui représente les animations
-*    `tileset` type qui représente les tilesets
-*    `mapinfo` type qui représente les infos de map
-*    `map` type qui représente une map
+*    `actor` type which represents an actor (a hero)
+*    `klass` type which represents characters' classes
+*    `item` type which represents items
+*    `weapon` type which represents weapons
+*    `armor` type which represents armours
+*    `enemy` type which represents enemies (monsters)
+*    `troop` type which represents groups of enemies
+*    `state` type which represents states in which a character can be put
+*    `animation` type which represents animations
+*    `tileset` type which represents tilesets
+*    `mapinfo` type which represents maps' informations
+*    `map` type which represents maps
 
-Comme dit dans l'introduction de cette section ces types permettent de faciliter l'accès à des données statiques de RPG Maker. Ils ne peuvent pas être utilisés comme des clés primaires.
+As stated in this section's introduction, these types provides easy access of RPGMaker static data. They can not be used as primary key.
 
-#####Le type particulier, la Liste
-Il arrive parfois qu'un champ doive être une liste de données, pour ça il existe un constructeur de type qui prend une liste :
-*    `list :type, :nom` : Il est aussi possible d'imbriquer les listes (de faire des listes de listes de listes d'entiers par exemple), mais pour ceux qui ne veulent pas s'embêter avec de la déduction de type, vous n'avez qu'à utiliser l'__affreux type polymorphe__ :)
+##### The peculiar type: List
+It sometimes happens that a field needs to be a collection of data, for such cases there is a type's constructor which take a list as an argument:
+*    `list :type, :name` : It is also possible to imbricate lists into lists (making lists of lists of integers' lists, for instance), but for those who don't want to be annoyed with types' deduction, you can use the __ugly polymorph type__)
 
-#####Un dernier exemple pour la route
+##### One last example
 ```ruby
-# Une table super cheloue
-class Table_Louche < Static::Table
+# A really strange table
+class Strange_Table < Static::Table
 	pk integer :id
 	string :name
 	string :nickname
@@ -110,65 +112,68 @@ class Table_Louche < Static::Table
 end
 ```
 
-#####Connaitre le schéma d'une table
-InGame, il est possible de connaître le schéma d'une table, sans devoir aller le lire dans l'éditeur de script. En effet, il suffit de faire : `Table.schema`, où Table est le nom de la table. Par exemple, pour notre exemple précédent, il faudrait faire `Table_Louche.schema`.
+##### Knowing the schema of a table
+In game, it is possible to know the schema of a table without having to read it in the scripts' editor. Actually, it is as simple as doing: `Table.schema`, where `Table` is the name of the table whom you want to know the description.
+For instance, `Strange_Table.schema` is the command to do to get informations about our previous example.
 
-## Insertion dans la base de données dynamique
-Les insertions dans la base de données dynamique peuvent être effectuées dans l'éditeur de script, ou dans un appel d'évènement. La syntaxe est : `LaTableOuInsererQuelqueChose.insert(ValeurDuChamp1, ValeurDuChamp2, ValeurDuChamp3 etc.)`. Aucun champ ne peut être ommis.
+## Insertions in the dynamic database
+Insertions in the dynamic database could be done through the scripts' editor, or through an event call. Syntax is: `TableWhereIWantToInsertSomething.insert(Field1Value, Field2Value, Field3Value etc.)`. All fields need to be given (no one can be passed oved).
 
-## Fonctionnement de la base de données statique
-L'exécution du projet depuis l'éditeur génèrera les fichiers de remplissage de la base de données dans le dossier `Database/tables/` créé à la racine de votre projet. Une table statique est un fichier `csv`(donc éditable via Excel ou LibreOffice Calc) que l'on peut remplir. Chaque ligne correspondant à un nouvel enregistrement. L'exécution en mode tests crée aussi un fichier `Data/StaticDB.rvdata2` qui comprend une version compilée de la base de données statique. De ce fait, lorsque le jeu est fini, en compilant (et cryptant le projet), le répertoire `Database` peut être supprimé.
-(Le répertoire `backups` va être présenté dans la section suivante, le répertoire `views`, lui, contient des données de configuration des tables et ne doit pas être modifié ou utilisé).
+## How does the static database work ?
+Project execution through the editor will generate database's filling's files in the `Database/tables/` directory (located at the root of your project). A static table is a `csv` file (editable via Excel or LibreOffice Calc) that you can fill manually. Each line represents a new record. The execution in test mode creates also a `Data/StaticDB.rvdata2` file which contains a compiled version of the static database. Hence, when you have finally done your game, the `Database` directory will be deleted during the compilation (and encryption).
+(The `backups` directory will be presented in the next section, the `views` directory contains data related to the tables' configuration and have to be left the way they are: no modification or exploitation)
 
-### Modification de la structure d'une table
-Si alors qu'une table a déjà été construite, on change sa structure, le nom d'un champ ou son type, par exemple, ou alors qu'on ajoute deux trois champs, la table est vidée. En effet, le script ne peut pas deviner comment adapter la modification de la table. Cependant, pas de panique, une version de la table avant la modification est stockée dans le répertoire `Database/backups`, avec un identifiant unique. On peut donc ne pas perdre le contenu d'une table malgré une modification de sa structure.
+### Altering the structure of a table
+If a table as already been built and you want to alter it in some way (for instances: changing its structure, changing the name or type of a field or adding new fields) the table will be emptied. In fact, the script can't determine how to adapt what was stored in the former structure to fit the new one. Anyway, don't panic ! Before the modification, the previous version of the table is stored in the `Database/backups` directory, with an unique identifier. What is stored inside a table won't be lost despite a modification in its structure.
 
-### Suppression d'une table
-Si une table est supprimée, son fichier `csv` est déplacé dans `Database/backups` lui aussi. On ne perd à priori jamais de table sans le désirer. Vous pouvez vider (ou supprimer) ce dossier sans aucun souci à tout moment. Si la table n'est pas supprimée de l'éditeur de script, un fichier de table (.csv) vierge sera recrée.
+### Deleting a table
+If a table is deleted, the related `csv` file will be moved into `Database/backups`. A priori, no table is lost without the user express will. You are able to empty (or delete) this directory at any moment. If the table is not deleted from the scripts' editor, the related `csv` file will be recreated (but it will be blank this time).
 
-### Exemple de création de tables et de champs en image
+### Example of tables' and fields' creation in pictures
 
-![Un gros gif](http://biloucorp.com/BCW/Nuki/RME/exDB.gif)
+![What a gif](http://biloucorp.com/BCW/Nuki/RME/exDB.gif)
 
 
-###Accès aux champs
->Pour cette partie, une connaissance des `tableaux`/`hash` est fortemment conseillée ;)
+### Accessing fields
+>In this section, knowledge in `array`/`hash` is hardly advised ;).
 
-C'est bien mignon de pouvoir faire des insertions, mais si l'on ne peut récupérer des informations d'une table, ça ne sert pas à grand chose :
+Inserting data is a cool thing, but it is really useless if we cant retrieve informations from a table.
 
-#####Nombre d'enregistrement dans une table
-Il est très facile de connaître le nombre d'enregistrements d'une table, il suffit d'utiliser la méthode `count` sur cette table. Par exemple, pour avoir le nombre de quêtes sauvées : `Quest.count`.
+##### Counting table's records
+Counting the records of a table is as simple as using the method `count` on this table. For instance, we use `Quest.count` to retrieve the number of saved quests.
 
-#####Accéder à un record en particulier
-Pour cela, il suffit de faire : `Table[Sa clé primaire]`. Par exemple, `Quest[1]` renverra l'objet Quest `(1, "Tuer les slimes", "Il faut tuer 10 slimes", 100, 200)`. De même, pour accéder à un champ, il suffit de le faire suivre du champ. Si je veux le nom de la Quête 1, je n'ai qu'a faire `Quest[1].name`.
+##### Retrieving a peculiar record
+As it has been previously told, the information which is used to identify a record from another is its primary key. Therefore, you must know the primary key of the record that you want in order to retrieve it. The command to retrieve a record looks like that: `Table[ItsPrimaryKey]`. For instance, `Quest[1]` will return the following Quest object `(1, "Kill slimes", "You have to kill 10 slimes", 100, 200)`. To access a record's field, you only have to suffix it with the name of the field. If we want the name of the Quest n°1, we will do `Quest[1].name`.
 
-#####Itération sur une table
-Il est possible d'effectuer une itération sur une table, au moyen de `Table.each{|pk, record| faite ce que vous voulez ici}`, par exemple, pour afficher le nom de toutes les quêtes via leur clé primaire, il suffit de faire :
+##### Iterating over a table
+It is possible to iterate over a table, thanks to the `Table.each{|pk, record| do_what_you_want_here}` command. The two variables contained inside the two vertical bars stand for: the primary key (`pk`) of the current record and the current record (`record`).
+For instance, we will do something like that to display the primary key and name of every defined quests:
 ```ruby
 Quest.each do |pk, record|
 	p "#{pk} -> #{record.name}"
 end
 ```
-L'itération sur une table fonctionne comme l'itération sur un Hash, ou l'index est la clé primaire du record.
+Iterating over a table works exactly the same way as iterating over an Hash in Ruby, where the index stands for the record's primary key.
 
-#####Renvoyer tous les records
-Il suffit d'utiliser `Table.all`, par exemple : `Quest.all` renvoie tous les objets quests.
+##### Retrieving all table's records
+To retrieve all the records contained inside a table, use `Table.all` command. It will return an Hash where each line has the primary key for index, and the record for value ( `{primary_key => record}` ). For instance, `Quest.all` returns all the Quest objects.
 
-###Cas particuliers dans le mode Dynamique
-Comme il a été dit dans les sections précédentes, la base de données __dynamique__ permet, a contrario de la base de données __statique__ de tenir en compte les changements en cours de jeu. Il est donc possible de modifier les enregistrements. Ajouter/Supprimer/Editer des records. La procédure d'insertion est la même que pour la base de données statique. Mais elle peut être utilisée partout et sauvegarde les changements.
+### Peculiar cases in dynamic mode
+As it was stated in previous sections, the __dynamic__ database allows, as opposed to __static__ database, to take in consideration updates during the game. Thus, it is possible to update records. Adding, deleting or editing records are actions that you can do during the game. The insertion process is exactly the same as the one for static database, and it can be done at every moment during the game.
+*    `Table.delete(primary_key)` will delete the record identified by the given `primary_key` from the table `Table`.
+*    `Table.delete_if{|pk, record| predicate}` will delete records which comply with the given predicate from the table.
 
-*    `Table.delete(Primary_key)` Supprimera de la table le record correspondant à la clé primaire passée en argument.
-*    `Table.delete_if{|pk, record| prédicat}` Supprimera de la table tous les records correspondant au prédicat passé en argument.
+For instance, to delete all the quests (`Game_Quest` this time) whose rewarded gold is above 10:
+`Game_Quest.delete_if{|pk, record|, Quest[record.quest_id].gold > 10}` (Factually, this composed request will interrogate the static table `Quest`).
 
-Par exemple, pour supprimer toutes les quêtes (`Game_Quest` cette fois) dont l'or rapporté est supérieur à 10 :
-`Game_Quest.delete_if{|pk, rec| Quest[rec.quest_id].gold > 10}` (Il s'agit d'une requête composée qui va interroger la table statique `Quest`).
+Modifying a field is as simple as assigning a value to the field. Here's a demonstration:
 
-Pour la modification des champs, il suffit d'accèder au champ et d'en modifier la valeur. Démonstration :
+`Game_Quest[10].finished = true`, the dynamic quest whose ID is 10 will have its field `finished` set to `true`. Nothing really complicated, isn't it ?
 
-`Game_Quest[10].finished = true`, la quête dynamique dont l'ID est 10 aura l'attribut `finished` mis à `true`. Rien de bien compliqué.
+### Standard database's mapping
+To take advantages of this marvelous and really pleasant syntax
 
-###Mapping de la base de données standard
-Histoire de faire profiter de la très agréable syntaxe du système de base de données à toutes les données RM, le script construit des tables (statiques) référentes à la base de données standard de RPG Maker. Elles sont préfixées de `VXACE_` et leur nom est en majuscule :
+To make this marvelous and really pleasant syntax even more enjoyable, we extended it to work with all others RPGMaker's data. The script builds (static) tables corresponding to the standard RPGMaker's database. They are prefixed with `VXACE_` and their name are in uppercase:
 
 *    `VXACE_ACTOR`
 *    `VXACE_CLASS`
@@ -183,13 +188,13 @@ Histoire de faire profiter de la très agréable syntaxe du système de base de 
 *    `VXACE_TILESET`
 *    `VXACE_MAP`
 
-Toutes ces tables sont disponnibles et ont peut leur appliquer les mêmes fonctions qu'aux tables statiques. Pour connaître leur champ, il suffit de se rendre dans la documentation du module `RPG` de RPG Maker VX Ace. Leur type a été inféré intelligemment et donc les données sont typées (y compris les listes).
+All these tables are available and all the functions usable on static tables can be as well used on them. If you want to know which fields is contained in each of these tables, head back to `RPG`'s module documentation of RPGMaker VX Ace. Their types have been wisely inferred, so data are typed (even lists).
 
-####Spécification de la table VXACE_MAP
-Cette table est un peu particulière car elle fusionne les informations de `MapInfo` et `Map`. Il est donc possible d'accéder aux champs des deux structures via un seul record. Par exemple, obtenir les notes d'une carte revient à faire : `VXACE_MAP[ID].note`.
+#### VXACE_MAP table's specification
+This table is a bit special because it merges data from `MapInfo` and `Map`. Therefore, you can access fields of both tables via one single record. For instance, you can get map's notes through the command: `VXACE_MAP[ID].note` where `ID` stands for the map's ID.
 
-### Tables internes
-Il existe des tables internes, dont RME se sert. Par convention, elles commencent par un `i` majuscule. Par exemple `IColor` pour les couleurs enregistrées. Si par malheur vous en supprimez une, ce n'est pas grave, ces fichiers sont régénérés s'ils n'existent pas.
+### Internal tables
+RME use internal tables to work. Conventionally, they are all prefixed with the capital letter `i`. For instance, `IColor` stores defined colours. If by any chance you came to delete one of these tables, don't worry: these files are regenerated if they don't exist.
 
 ## Conclusion
-Cet outil est assez compliqué à prendre en main pour un débutant, il est recommandé d'avoir une base en programmation (avec Ruby). Cependant, il peut faciliter la création de systèmes. Nous nous en servons, en interne pour plusieurs choses, comme par exemple l'outil pour afficher du texte à l'écran !
+This tool is a bit difficult to understand and use for a beginner, it is recommanded to have some bases in programming (especially with Ruby). Nevertheless, it can really come in handy to create more elaborated systems. We use it internally for various things, such as the tool to display text on screen !
