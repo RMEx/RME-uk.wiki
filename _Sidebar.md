@@ -5,28 +5,28 @@
 
 ##[Documentation](http://rmex.github.io/RMEDoc/)
 
-##Manuel d'utilisation
+##User Manual
 
 **Introduction**
 
 * [Installation](Installation)
 * [Updates](Updates)
 
-**Syntaxe revisitée**
+**Revised Syntax**
 
 *  [Switches and variables](Switches-and-variables)
 *  [Local switches and local variables](Local-switches-and-local-variables)
 *  [Tags and local tags](Labels-et-labels-locaux)
 *  [Displaying informations in messages](Displaying-informations-in-messages)
 
-**Commandes**
+**Commands**
 
 *  [Commands principles](Commands-principles)
- * [Valeur de retour des commandes](Commands-feedback)
-*  [Liste des commandes RME](http://rmex.github.io/RMEDoc)
-*  [Comparatif RME - EventExtender4](https://github.com/RMEx/RME/blob/master/ee4_report.tsv)
+*  [Commands feedback (return value)](Commands-feedback)
+*  [RME commands list](http://rmex.github.io/RMEDoc)
+*  [Comparison between RMEx and EventExtender4](https://github.com/RMEx/RME/blob/master/ee4_report.tsv)
 
-**Evènements enrichis**
+**Extended events**
 
 *  [Maps related events](Maps-related-events)
 *  [Custom triggers](Custom-triggers)
@@ -34,26 +34,26 @@
 *  [Events selectors](Sélecteurs-d'évènements)
 *  [Micro events](Micro-events)
 
-**Outillage avancé**
+**Advanced tools**
 
-* [Bases de données extensibles](Extendable-database)
- *  [Colours and profiles definitions for the onscreen text displayer](Colours-and-profiles-definitions-for-the-onscreen-text-displayer)
+*  [Extendable database](Extendable-database)
+*  [Colours and profiles definitions for the onscreen text displayer](Colours-and-profiles-definitions-for-the-onscreen-text-displayer)
 
 ---
 
-**Exemples d'utilisation de RME**
+**RMEx use examples**
 
 * [Create basic gauges](Create-basic-gauges)
 * [Create gauges in battle](Create-gauges-in-battle)
-* [Créer un QuickTime Event facilement](QTE's-creation)
-* [Un mini système multi-agent](A-minimalist-multi-agents-system)
-* [Un système de saisie de nom custom](Custom-names-typing-system)
-* [Le passeur d'écran titre](Titlescreen's-skipper)
+* [Create easily a QuickTime Event](QTE's-creation)
+* [A minimal multi-agents system](A-minimalist-multi-agents-system)
+* [Custom names typing system](Custom-names-typing-system)
+* [Titlescreen's skipper](Titlescreen's-skipper)
 
 ---
 
-**Pour les scripteurs**
+**Scripters corner**
 
-* [Classes et modules](https://github.com/RMEx/RME/blob/master/doc/Classes%20et%20modules.md)
+* [Classes and modules](https://github.com/RMEx/RME/blob/master/doc/Classes%20et%20modules.md)
 * [RPG Maker Extender componants](RPG-Maker-Extender-componants)
 * [Delegations and externalisations explanations](Delegations-and-externalisations-explanations)
