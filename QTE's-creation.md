@@ -7,11 +7,11 @@ RME dispose d'une commande très simple pour faciliter la création de QTE :
 > Attend la saisie d'une touche pendant une durée donnée. La commande renvoie true si la touche a été saisie, false sinon.
 
 
-> Nom|Type|Description  
---- | --- | ---  
-`key`|`Symbol`|Touche qu'il faut presser avant la fin  
-`time`|`Fixnum`|Durée  
-`*strict`|`Boolean`|Difficulté, si elle vaut true, aucune erreur admise, sinon erreurs admises. Par défaut vaut true;  
+> Nom|Type|Description
+--- | --- | ---
+`key`|`Symbol`|Touche qu'il faut presser avant la fin
+`time`|`Fixnum`|Durée
+`*strict`|`Boolean`|Difficulté, si elle vaut true, aucune erreur admise, sinon erreurs admises. Par défaut vaut true;
 
 Concrètement, lorsque cette commande est appelée, on attendra la saisie de la touche dans le temps imparti. Par exemple :
 
@@ -39,10 +39,10 @@ Cette dernière manière est tout de même peu pratique ! En effet, imaginons qu
 > Renvoie une combinaison (tableau itérable) aléatoire de la taille spécifiée en argument, composée des paramètres des touches passées en arguments. (par exemple : random_combination(5, :UP, :DOWN, :LEFT, :RIGHT ) )
 
 
-> Nom|Type|Description  
---- | --- | ---  
-`len`|`Fixnum`|Args description  
-`*keys`|`Argslist`|Liste des touches pouvant constituer la combinaison  
+> Nom|Type|Description
+--- | --- | ---
+`len`|`Fixnum`|Args description
+`*keys`|`Argslist`|Liste des touches pouvant constituer la combinaison
 
 Il s'agit d'un tableau, [pour ceux qui ne s'en souviennent pas, on peut parcourir des tableaux dans RME](https://github.com/RMEx/RME/wiki/Commands-feedback#acc%C3%A9der-%C3%A0-un-%C3%A9l%C3%A9ment-dun-tableau). Concrètement, il suffit de générer une combinaison, dans une variable par exemple, et de parcourir cette combinaison en affichant l'image correspondante. Démonstration :
 
@@ -58,9 +58,9 @@ Faire un QTE infini fonctionne presque exactement de la même manière, sauf qu'
 > Renvoie un élément au hasard du tableau (ou de la liste d'argument)
 
 
-> Nom|Type|Description  
---- | --- | ---  
-`*elts`|`ArgsList`|éléments dans lesquels piocher un élément aléatoire. Soit pick_random(a, b, c, d...etc.) soit pick_random([a,b,c,d...etc])  
+> Nom|Type|Description
+--- | --- | ---
+`*elts`|`ArgsList`|éléments dans lesquels piocher un élément aléatoire. Soit pick_random(a, b, c, d...etc.) soit pick_random([a,b,c,d...etc])
 
 Par exemple :
 
