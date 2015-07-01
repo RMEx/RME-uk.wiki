@@ -1,0 +1,3 @@
+**Cette page n'est pas terminée**
+
+> Dans ce tutoriel, nous allons voir les opportunités que RME offre pour communiquer depuis RPGMaker avec le monde extérieur. Attention, il est évident que cet article ne présente pas comment créer un MMORPG, car de mon point de vue, RPGMaker n'est pas adapté à ça, mais juste une petite utilisation "ludique" des commandes de connexions à un serveur distant. La partie sur l'écriture du logiciel de serveur n'est pas détaillée car ce n'est pas l'intérêt de l'article ! Bonne lecture.
