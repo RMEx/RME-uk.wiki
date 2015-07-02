@@ -1,118 +1,118 @@
-Dans ce tutoriel, nous allons voir étape par étape comment personnaliser le système de combat de base de RPG Maker VXAce, au moyen des évènements de combats, [les court-circuits](https://github.com/RMEx/RME/wiki/D%C3%A9clencheurs-en-combat). Nous avions vu dans la [section juste au dessus](Cr%C3%A9er-des-jauges-simples) comment créer une jauge, nous allons mettre en pratique ce que nous avons étudié dans l'ajout des jauges en combat.
+This tutorial covers step-by-step the way of customizing the default battle's system of RPGMaker VX Ace, thanks to battles' events: [the short circuits](https://github.com/RMEx/RME-uk/wiki/Triggers-in-battle). We have already seen in the [previous section](Create-basic-gauges) how to create a gauge, we will put this in practice to add them in battle's phases.
 
-## Première difficulté
-Quand on programme un système en évènement relatif au système de combat, on ne connait généralement pas le nombre d'ennemi. Il faudra donc travailler avec des `offsets`, qui seront des variables qui donneront le premier index. Pour "plus de lisibilité", j'utiliserai des [labels](Labels-et-labels-locaux). Par exemple, comme je ne sais pas à l'avance (et que ça change d'un combat à l'autre) le nombre de jauges à afficher, je décrirai un label pour le premier ID d'image de la jauge.
+## First difficulty
+When we are programming an events' system related to battle's system, we usually don't know how many ennemies there will be. Therefore, we will have to work with `offsets`, these are variables which will tell the first index. For more "legibility", we will use [tags](Tags-and-local-tags). For instance, we have no way to guess the number of gauges to display (because it changes from one combat to another), thus we will describe a tag corresponding to the first gauge's picture's ID.
 
-De même que pour travailler sur chaque monstre individuellement, il me faudra ce qu'on appelle un itérateur, qui sera un simple compteur qui bouclera pour chaque monstre.
+As we will work on each monster individually, we will need what we call an iterator to retrieve each combat's monster.
 
-## Structure générale du projet
-Nous n'utiliserons qu'un seul évènement commun, nommé `BattleGauge` qui appellera plusieurs évènements communs que nous aurons créés. Le seul évènement qui sera `in_battle` sera `BattleGauge`.
+## Global project's structure
+We will only use one common event named `BattleGauge`. It technically, call several common events that we will have previously created, but the only event used `in_battle` will be `BattleGauge`.
 
-### Image des jauges dont je me sers :
+### Gauges' pictures that we will use:
 
 ![miniA](http://www.biloucorp.com/BCW/Nuki/RME/miniA.png)
 ![miniB](http://www.biloucorp.com/BCW/Nuki/RME/miniB.png)
 
-La première étant pour le fond et la seconde pour le corps de la jauge. Le fond est appelé `miniA.png` et le corps `miniB.png`.
+The first one represents the gauge's background whereas the second one is used to fill the gauge (gauge's body, in a way). Background is called `miniA.png` and body `miniB.png`.
 
-## Première étape : Initialiser les valeurs
-La première étape de ce tutoriel sera de créer un évènement commun (que nous nommerons `[BattleGauge]Initialize` dont le rôle sera d'initialiser les labels que nous utiliserons.
+## First step: initializing values
+The first step of this tutorial will be the creation of a common event (which will be called `[BattleGauge]Initialize`). It will initializes tags that we will use.
 
 ![Code](http://www.biloucorp.com/BCW/Nuki/RME/BJA.png)
 
-Le code est volontairement commenté à foison, nous allons détailler le rôle des variables que nous définissons.
+This code is intentionally over-documented, let's specify what each of these variables is used for:
 
-*  `L[:troop_id]` est assez simple, c'est juste une variable pour avoir rapidement accès à l'id du groupe que l'on combat.
-*  `L[:troop_size]` est le nombre d'ennemi que l'équipe doit combattre.
+*  `L[:troop_id]` is really simple, this variable stores the monsters' troop's id.
+*  `L[:troop_size]` contains the number of enemies that the team has to defeat.
 
-Ces commandes sont trouvables dans la documentation, dans la section [En Combat](https://github.com/RMEx/RME/blob/master/doc/command_in_battle.md)
+These commands are elaborated in the documentation, in this section [In Battle](https://github.com/RMEx/RME/blob/master/doc/command_in_battle.md)
 
-*  `L[:offset_bg]` et `L[:offset_fg]` donnent les indices minimums pour les fonds de jauges et pour les corps de jauges. Grâce à ces indices, on sait que les images de corps seront toujours au dessus des images de fond, car leurs id commencent après tous les fonds affichables. En voyant l'itérateur, nous verrons comment se servir de ces variables pour fournir une image (enfin, ici, deux) par monstre.
-*  `L[:last_hp]` est l'indice minimum des variables dans lesquels nous stockeront les points de vie des monstres. (Pour n'avoir à modifier la taille de la jauge que quand un monstre prend un dégat).
+*  `L[:offset_bg]` and `L[:offset_fg]` give minimal indexes for gauges' background and body. Thanks to these indexes, we know that body's pictures will always be above background's ones because their ID begin after all displayable backgrounds. When we will speak about the iterator, we will see how to use these variables to create a gauge for each monster.
+*  `L[:last_hp]` is the variables' minimal index, in which is stored monsters' health points. (It will help us to modify the gauge's length only when the monster has taken some damages).
 
-## L'itérateur
-L'itérateur est un label un peu particulier, il s'agit d'une variable qui commence par valoir zéro, et qui s'incrémente à chaque passage dans la boucle. Comme les ennemis dans un groupe sont référencés par un numéro, le premier étant zéro, l'itérateur permet d'attribuer un passage de boucle par ennemi. Par exemple, pour avoir l'identifiant de l'image de fond de la jauge d'un ennemi, il suffit de faire `L[:offset_bg] + iterator`. Pour manipuler l'itérateur, je crée deux évènements communs. Le premier sert à l'initialiser à zéro et s'appelle `[BattleGauge]IteratorToZero`:
+## The iterator
+The iterator is a special tag. Actually, it is a variable which begins to equal zero and then increment itself at each loop's iteration; providing a way to know the sequencing of each iteration. As the enemies of a troop are referenced by a number (the first one being zero), the iterator provides a way to assign a loop's iteration for each enemy. For instance, to get the identifier of the gauge's background's picture of an enemy, you will only have to do `L[:offset_bg] + iterator`. To handle the iterator, we have created two common events. The first initializes it to zero and is named `[BattleGauge]IteratorToZero`:
 
 ![Code](http://www.biloucorp.com/BCW/Nuki/RME/BJB.png)
 
-Son rôle est simple, elle attribue zéro au label `L[:iterator]`. Si j'utilise un évènement commun, c'est parce que je m'en sers plusieurs fois.
+Its behaviour is really simple: it assigns zero to the tag `L[:iterator]`. The fact that this behaviour will be repeated multiple times, is the reason why we defined a special common event for this.
 
-Le second évènement, nommé `[BattleGauge]IteratorIncr` s'occupera d'incrémenter l'itérateur :
+The second event, named `[BattleGauge]IteratorIncr` will take care of the iterator's incrementation:
 
 ![Code](http://www.biloucorp.com/BCW/Nuki/RME/BJC.png)
 
-Il se contente d'ajouter 1, et d'appliquer un modulo par la taille de l'équipe pour que la boucle ne dépasse jamais le nombre d'ennemi. Par exemple imaginons cet évènement :
+It will only add 1 to the iterator, and will apply the modulo function (it finds the remainder after a division) on the enemies' troop in order for the loop to never exceed the number of enemies. For instance, let's look at this example:
 
 ```ruby
-Evenement_commun("[BattleGauge]IteratorToZero")
-Boucle
-  # Quelquechose
-  Evenement_commun("[BattleGauge]IteratorIncr")
-Fin_boucle
+Common_event("[BattleGauge]IteratorToZero")
+Loop
+  # Something
+  Common_event("[BattleGauge]IteratorIncr")
+End_loop
 ```
 
-Le label `L[:iterator]` sera toujours compris entre zéro et le Afnombre d'ennemi (-1, car on commence à zéro). Cet itérateur nous permettra donc de faire des boucles qui ne se focaliseront que sur les ennemis, étape par étape.
+The `L[:iterator]` tag will always be contained between zero and the number of enemies (at the start, it equals -1, because the incrementation is the first thing done at each loop's step). This iterator will allow us to iterate over enemies, step by step.
 
-## Afficher les jauges
-L'enjeu de cette partie est assez important car elle va permettre de comprendre l'intérêt de l'itérateur. Ici nous allons devoir afficher toutes les jauges pleines au dessus des monstres.  Pour ça, il va falloir boucler sur tous les monstres du groupe que l'on combat dans un évènement commun `[BattleGauge]DisplayGauges`:
+## Displaying gauges
+The purpose of this part is quite important because it will helps you understand the iterator's advantage. Here, we will have to display every gauges (full in the first place) above each monster. In order to do that, we will have to loop on each troop's monsters that the player is fighting, in the common event named `[BattleGauge]DisplayGauges`:
 
 ![Code](http://www.biloucorp.com/BCW/Nuki/RME/BJD.png)
-> Note, une petite modification dans la documentation fait que la commande monster_battler_height n'a pas plus besoin de l'ID du groupe en premier argument :), il n'est donc pas nécéssaire de l'utiliser.
+> Warning ! As stated in the documentation, the command `monster_battler_height` has a little changed. It now takes the position of the monster (whose we want to retrieves) in the enemies' troop as its first and only one argument. (The picture will be soon modified to avoid confusion)
 
-Cette partie n'est pas vraiment complexe (même si elle le parait). Concrètement, on calcule les positions des jauges. Comme vous pouvez le voir, on se sert d'une addition d'un offset avec l'itérateur pour récupérer le bon identifiant d'image. Il y a quelques ajustements pour positionner correctement les jauges. Le `-33` est pour centrer la jauges au dessus de l'ennemi (la jauge fait 66pixels de large). L'usage de `max` permet de garantir que la jauge sera toujours visible, si un ennemi est trop grand et qu'elle doit sortir, elle sera affichée collée contre le haut de l'écran.
+This part is not really tricky (even if it seems ^^'). Technically, gauges' positions are computed. As you can see, we are using the sum of an offset and the iterator to retrieve the good picture's identifier. Some adjustements have to be made to correctly position gauges. `-33` is there to center gauges above enemies (gauge's width is about 66 pixels). `max`'s use ensures that the gauge will always be visible, even if a monster is too wide forcing the gauge's to get out of the screen, this last one will be stuck on the top of the screen.
 
-On en profite aussi pour préparer les variables propres à chaque monstre qui stockent leurs points de vie.
+At the same time, we initialize the variables which stores health points of each monster.
 
-Comme l'itérateur est incrémenté via l'évènement commun, il faut lui demander explicitement de sortir de la boucle quand on a parcouru tous les monstres. Soit quand l'itérateur est égal à la taille du groupe - 1. Ou alors il aurait été possible de faire cette condition après l'incrémentation, et là il aurait fallu vérifier que l'itérateur est égal à zéro pour sortir de la boucle.
+As the iterator is incremented (thanks to the common event), we have to explicitly tell it to exit from the loop once all monsters have been processed. That is to say when the iterator equals the monsters' troop's length, or `-1`.
 
-Donc on peut établir certains axiomes. Dans une boucle qui incrémente l'itérateur, partant de 0 :
+We can then establish few axioms. Inside a loop which increments an iterator, starting from 0:
 
-*   `L[:offset_bg] + L[:iterator]` : ID du fond de la jauge pour le monstre parcouru
-*   `L[:offset_fg] + L[:iterator]` : ID du corps de la jauge pour le monstre parcouru
-*   `V[L[:last_hp] + L[:iterator]]` : Variable contenant les derniers points de vie stockés du monstre parcouru.
+*   `L[:offset_bg] + L[:iterator]` : Gauge's background's ID for the monster corresponding to the iterator's value
+*   `L[:offset_fg] + L[:iterator]` : Gauge's body's ID for the monster corresponding to the iterator's value
+*   `V[L[:last_hp] + L[:iterator]]` : Variable containing the monster's previous health points
 
-## Boucle générale
-Toutes les phases présentées précédemment concernaient l'initialisation. Maintenant, nous allons créer la boucle principale qui se répétera durant tout le combat. Pour cela on crée un évènement commun `[BattleGauge]GeneralLoop`. Son rôle est assez simple :
+## Global loop
+The previously introduced loops were all about initialization. Now, we will create the global loop which will repeat all along this combat. To do so, we creates a common event `[BattleGauge]GeneralLoop`. Its task will be really simple:
 
-*  On remet l'itérateur à zéro et on boucle sur ce qui suit :
-*  On récupère les points de vie du monstre référencé par l'itérateur
-*  Si le monstre est mort on va à la fin de la boucle (via une étiquette) et on supprime ses images de jauges
-*  Pour savoir si un monstre a été touché on vérifie que `V[L[:last_hp] + L[:iterator]]` est différent des points de vie que l'on a récupéré.
-*  Si le monstre a été touché, on calcule son pourcentage de vie restante et on modifie l'image référencée par `L[:offset_fg] + L[:iterator]`.
-*  A la fin on incrémente l'itérateur
+*  We reset the iterator to zero and we iterate over what follows:
+*  We retrieve the health point of the current monster (the one corresponding to the current iterator's value)
+*  If the monster is dead, we jump to the loop's end (thanks to a tag) and we delete its corresponding gauge's pictures
+*  In order to know if a monster has been hit, we have to check that `V[L[:last_hp] + L[:iterator]]`'s different from the health points that we have just retrieved.
+*  If the monster has been hit, we determine its remainding health points and modify the picture referenced by `L[:offset_fg] + L[:iterator]`.
+*  Finally, we increment the iterator
 
-Ce qui donne :
+Which gives:
 
 ![Code](http://www.biloucorp.com/BCW/Nuki/RME/BJE.png)
 
-Le code a l'air complexe, mais il est en vérité très simple. Chaque étape est assez explicite.
+The code may seem complex at first, but it is truely simple. Each step is explicit.
 
-## Evènement principal
-Maintenant que nous avons tous les ingrédients nécéssaire, il suffit simplement de créer un évènement commun `BattleGauge` qui appellera chacun des évènements communs, dans le bon ordre, que nous avons créé et qui lui aura l'activation "en combat" :
+## Main event
+Now that we have all the preliminary work done, let's create the main common event that will orchestrate everything: `BattleGauge`. In this common event, we will only call the previously defined common events in the right order, and specify that this event has only to work when a combat is launched thanks to the command `in_battle`.
+Here is what it looks like in the editor:
 
 ![Code](http://www.biloucorp.com/BCW/Nuki/RME/BJF.png)
 
-Quand tout est bien fait, vous pouvez tester (via la base de données par exemple), un combat avec un groupe de monstres et si vous avez bien respecté la démarche, vous devriez voir des jauges apparaitre et se mettre à jour en combat. Par exemple :
+When everything is correctly done (__i.e:__ you have respected each step), you can initiates (via the database, for instance) a battle with a troop of enemies, and see the gauges updating during the combat as in this exemple:
 
 ![example](http://www.biloucorp.com/BCW/Nuki/RME/jaugeCBSIII.gif)
 
 ## Conclusion
-Nous avons vu un premier usage des hacks possibles avec RME. N'hésitez pas à proposer les vôtres :)
+We have seen a first use of possible RME's hacks. Don't hesitate to suggest yours :).
 
-Ce qu'il faut retenir, c'est que la notion d'itérateur est très importante, pour la construction de systèmes complexes. Il ne faut pas hésiter à relire ce cours pour en comprendre l'intérêt et leur fonctionnement.
+The iterator's notion to build complex system is the main thing to keep in mind. You may need to read over this tutorial to fully understand its advantages and how it works.
 
-### Pour aller plus loin
-Notre système ne tient pas compte des monstres cachés et leur affiche tout de même une jauge. Je vous propose en exercice de recoder le système pour qu'il évite les monstres cachés en vous servant de cette commande :
-
+### Going further
+Our system does not consider hidden monsters (their gauges will be displayed). We suggest you to recode the system in order to avoid hidden enemies as an exercise. Here is a command which will be helpful:
 
 ##### enemy_hidden?(position)
 
-> renvoie true si l'ennemi en combat référencé par sa position en combat est invisble, false sinon
+> returns true if the enemy (referenced by the given position in the enemies' troop) is hidden, false otherwise
 
 
-> Nom|Type|Description
+> Name|Type|Description
 --- | --- | ---
-`position`|`Fixnum`|Position du monstre en combat (0 = premier) (attention ce n'est pas l'ID du monstre dans la base de données!!!)
+`position`|`Fixnum`|Monster's position in the troop which the player is currently fighting (0, when the monster is the first one).
 
 
-Pour ça, il faut ne pas afficher sa jauge et ne pas l'itérer normalement. Bonne chance !
+Technically, you will only have to avoid displaying its gauge and don't iterate over (because it is not a "casual" monster). Good luck !
