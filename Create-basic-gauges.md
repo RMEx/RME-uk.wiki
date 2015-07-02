@@ -1,14 +1,14 @@
 > Avant toute chose, je m'excuse d'avance du peu d'originalité de ce premier tutoriel (honteusement plagié de l'Event Extender). Cependant, pour ceux ne connaissant pas le tutoriel original et aussi dans l'objectif de le réécrire en plus complet, j'ai pensé qu'évoquer l'usage des images dans RME était une bonne chose !
 
 ## Create basic gauges
-Il existe plusieurs manières de créer des jauges. Sur cette page nous n'évoquerons qu'une seule des manières, celle qui consiste à changer la largeur (ou la hauteur pour une jauge verticale) d'une image.  
+Il existe plusieurs manières de créer des jauges. Sur cette page nous n'évoquerons qu'une seule des manières, celle qui consiste à changer la largeur (ou la hauteur pour une jauge verticale) d'une image.
 En *EventMaking* classique, c'est souvent très loooong car on ne peut pas modifier le zoom d'une image en fonction de variables. Donc en général, il faut faire cent conditions (une par pourcentage). RME rajoute des commandes pour modifier le `zoom_x` (horizontal) et le `zoom_y`. Comme ces commandes sont des appels de scripts, on peut leur donner en argument des variables (locales ou non) sans aucun souci.
 
 ### Images utilisées
 Pour représenter une jauge, nous allons nous servir de deux images :
-![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeA.png) et ![jauge_bg](http://www.biloucorp.com/BCW/Nuki/RME/jaugeB.png)  
+![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeA.png) et ![jauge_bg](http://www.biloucorp.com/BCW/Nuki/RME/jaugeB.png)
 Une fois superposées, ces deux images donnent une image comme ceci :
-![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeFull.png)  
+![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeFull.png)
 Les deux images ont la même taille. La première correspond au contenu de la jauge. C'est elle qui se rétrécira en fonction des points de vie. La seconde est le fond et elle gardera toujours la même taille.
 
 ### Un processus parallèle
@@ -66,9 +66,9 @@ Pour commencer, il faut que le corps de jauge (le fond peut rester identique) so
 Une teinte est paramétrée par une valeur de rouge, de vert, de bleu et de gris (le gris a une valeur par défaut, ici nous ne nous servirons pas du gris). Les valeurs des teintes vont de -255 à +255 (sauf la valeur de gris, qui elle va de 0 à 255). Typiquement, une image à qui on donnerait la teinte `tone(0, 0, 0)` (le gris vaut par défaut 0), ne changera pas de couleur.
 
 ### Principe général
-Pour que notre teinte ait la bonne couleur, il faut que la valeur de vert soit égale au nombre de pourcentage de points de vie et que notre valeur de rouge soit égale au maximum (en l'occurence, 255), moins un pourcentage de points de vie.  
-Donc on calcule le pourcentage de points de vie. Cependant, les teintes ne vont pas de zéro à 100, comme les zooms, mais de 0 à 255 (on n'aura pas besoin d'aller dans les négatifs ici). Donc il faut faire un rapport. Pour ça, RME possède une commande `apply_percent(pourcentage, max)`, qui va transformer un pourcentage en une valeur par rapport à un maximum.  
-Donc la valeur de vert sera égale à `apply_percent(pourcentage, 255)` et la valeur de rouge sera égale à `255 - apply_percent(pourcentage, 255)`. Si le héros est à 100% de sa vie, le vert vaut 255 et le rouge vaut 255-255, donc zéro. Si le héros est à 0% de sa vie, le vert vaut zéro et le rouge vaut 255.  
+Pour que notre teinte ait la bonne couleur, il faut que la valeur de vert soit égale au nombre de pourcentage de points de vie et que notre valeur de rouge soit égale au maximum (en l'occurence, 255), moins un pourcentage de points de vie.
+Donc on calcule le pourcentage de points de vie. Cependant, les teintes ne vont pas de zéro à 100, comme les zooms, mais de 0 à 255 (on n'aura pas besoin d'aller dans les négatifs ici). Donc il faut faire un rapport. Pour ça, RME possède une commande `apply_percent(pourcentage, max)`, qui va transformer un pourcentage en une valeur par rapport à un maximum.
+Donc la valeur de vert sera égale à `apply_percent(pourcentage, 255)` et la valeur de rouge sera égale à `255 - apply_percent(pourcentage, 255)`. Si le héros est à 100% de sa vie, le vert vaut 255 et le rouge vaut 255-255, donc zéro. Si le héros est à 0% de sa vie, le vert vaut zéro et le rouge vaut 255.
 Les calculs nécessaires sont :
 ```ruby
 pourcent = percent(actor_hp(1), actor_max_hp(1)) # On calcule le pourcentage de vie
@@ -78,13 +78,13 @@ picture_zoom_x(2, pourcent) # On applique le changement de zoom
 picture_tone(2, tone(valeur_rouge, valeur_vert, 0)) # On change la teinte !
 ```
 Ce qui donne :
-![Code évènementiel](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeC.png)  
+![Code évènementiel](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeC.png)
 et pour lequel nous pouvons avoir ce petit aperçu :
 
 ![Rendu](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge2.gif)
 
 ## Conclusion
-Ce tutoriel sent un peu le réchauffé, cependant, il évoque certaines notions de passage d'arguments et prouve de la flexibilité héritée (de l'EE) de RME pour le traitement d'image. Je vous invite, pour l'exercice à essayer de reproduire ces jauges sans RME (ou sans l'EE) et vous verrez que c'est tout de suite moins rigolo :)  
+Ce tutoriel sent un peu le réchauffé, cependant, il évoque certaines notions de passage d'arguments et prouve de la flexibilité héritée (de l'EE) de RME pour le traitement d'image. Je vous invite, pour l'exercice à essayer de reproduire ces jauges sans RME (ou sans l'EE) et vous verrez que c'est tout de suite moins rigolo :)
 Avec un peu d'originalité et en se servant de ce que RME offre pour le traitement d'image, vous pouvez faire des choses assez dynamiques. Comme par exemple... ceci :
 
 ![Rendu](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge34.gif)
