@@ -1,92 +1,90 @@
-> Avant toute chose, je m'excuse d'avance du peu d'originalité de ce premier tutoriel (honteusement plagié de l'Event Extender). Cependant, pour ceux ne connaissant pas le tutoriel original et aussi dans l'objectif de le réécrire en plus complet, j'ai pensé qu'évoquer l'usage des images dans RME était une bonne chose !
+> First of all, I want to apologize in regards of this first tutorial's lack of imagination (shamefully plagiarized from the Event Extender). However, for those who don't know the former tutorial and in the goal to rewrite it completely, we thought that speaking about pictures in RME was a good thing :).
 
-## Create basic gauges
-Il existe plusieurs manières de créer des jauges. Sur cette page nous n'évoquerons qu'une seule des manières, celle qui consiste à changer la largeur (ou la hauteur pour une jauge verticale) d'une image.
-En *EventMaking* classique, c'est souvent très loooong car on ne peut pas modifier le zoom d'une image en fonction de variables. Donc en général, il faut faire cent conditions (une par pourcentage). RME rajoute des commandes pour modifier le `zoom_x` (horizontal) et le `zoom_y`. Comme ces commandes sont des appels de scripts, on peut leur donner en argument des variables (locales ou non) sans aucun souci.
+## Creating basic gauges
+There are many ways to create gauges. Here we will only speak about on these way: the one which consists in modifying the picture's width (or the height for a vertical gauge).
+In classical *Event Making*, this kind of thing is usually tremendously long because we are not able to modify a picture's zoom depending on variables. So, usually, makers are doing one hundred of conditions (one per percentage).. RME adds commands to modify `zoom_x` (horizontal) and `zoom_y` (vertical). As these commands are script's calls, we can pass them (local or standard) variables as argument, without any problems !
 
-### Images utilisées
-Pour représenter une jauge, nous allons nous servir de deux images :
-![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeA.png) et ![jauge_bg](http://www.biloucorp.com/BCW/Nuki/RME/jaugeB.png)
-Une fois superposées, ces deux images donnent une image comme ceci :
+### Pictures used
+We will use two pictures to represent a gauge:
+![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeA.png) and ![jauge_bg](http://www.biloucorp.com/BCW/Nuki/RME/jaugeB.png)
+The first one represents the gauge's content (it will shrink depending on health points). The second one represents the gauge's background (it will always keep the same width).
+Once overlayed, these pictures will result in something like that:
 ![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeFull.png)
-Les deux images ont la même taille. La première correspond au contenu de la jauge. C'est elle qui se rétrécira en fonction des points de vie. La seconde est le fond et elle gardera toujours la même taille.
 
-### Un processus parallèle
-Comme beaucoup de systèmes, tout commence avec un évènement en processus parallèle. Voyons sa forme :
+### A parallel process
+As of many systems, all start with an event in parallel process. Let's see how it looks like:
 ```
-Afficher le fond sur l'image 1
-Afficher le contenu sur l'image 2
-Boucle
-   attendre 1 frame
-   calculer le pourcentage de vie
-   modifier le zoom_x de l'image en fonction du pourcentage de vie
-fin boucle
+Display the backgrond on picture n°1
+Display the content on picture n°2
+Loop
+   Wait 1 frame
+   Computes the health points' percentage
+	 Modify the picture's zoom_x depending on health points' percentage
+End_Loop
 ```
- C'est très simple. Au début de l'évènement en processus parallèle, on initialise les images. Ensuite vient une boucle (qui s'exécute plus vite encore qu'un évènement en processus parallèle) dans lequel le `attendre 1` évite simplement les lags. La boucle permet aussi de ne jamais ré-afficher les images, une autre solution aurait été d'afficher les images sur une première page, ensuite d'activer l'interrupteur local A, et sur la seconde page, elle aussi en processus parallèle, calculer le pourcentage et modifier le `zoom_x`. Cependant, j'ai l'habitude de choisir la boucle, surtout pour de si petits évènements.
+Really simple, isn't it ? At event's start, pictures are initialized. Then comes a loop in which the `Wait 1 frame`'s instruction allows to avoid lags. Instead of using a loop, we could have initialized and displayed pictures on the first event's page, setting some condition to then always switch on the event's second page where the health points' computation and the pictures' modification are done. But using this solution means having two pages executed in parallel processus (unlike one) and being less efficient (loops are always processing faster than event in parallel process).
 
-#### Calculer le pourcentage de point de vie
-Avant de calculer le pourcentage, il faut savoir de quelles valeurs on va parler. Dans notre cas, notre jauge affichera les points de vie du héros n°1. Pour ça il nous faut ses points de vie, accessibles via la commande `actor_hp(ID)` et ses points de vie maximum, accessibles via la commande `actor_hp_max(ID)`.
+#### Computing the health points' percentage
+Before computing the percentage, we need to consider the values that we will need. In our case, our gauge will display healthpoints of the hero n°1. In order to do that, we will need to know its health points (thanks to the command `actor_hp(ID)`) and its maximal health points (thanks to the command `actor_hp_max(ID)`).
 
-Le calcul de pourcentage peut se faire manuellement : `(actor_hp(1) / actor_hp_max(1)) * 100`. Cependant, RME possède une commande pour directement produire un pourcentage. La commande `percent(valeur, max)`. Dans notre cas, le pourcentage de point de vie s'obtient donc comme ceci : `percent(actor_hp(1), actor_hp_max(1))`.
+The percentage computation can be done manually: `(actor_hp(1) / actor_hp_max(1)) * 100`. However, RME provides a command to directly computes a percentage. The command is `percent(value, max)`. In our case, the health points' percentage is gotten like that: `percent(actor_hp(1), actor_hp_max(1))`.
 
-> J'aurais pu créer des variables pour `actor_hp` et `actor_hp_max`, mais ici je pense que ce n'est pas nécessaire car le code est assez clair.
+> We could have used variables to store both `actor_hp` and `actor_hp_max`, but there I don't think that it is needed: the code is pretty clear.
 
-Nous pouvons récapituler notre évènement :
+Let's resume what our event looks like for the moment:
 
-![Code évènementiel](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeA.png)
+![Event code](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeA.png)
 
-Ou alors en utilisant "plus" de commandes évènementielles et en ne passant pas par une variable temporaire pour stocker le pourcentage :
-![Code évènementiel](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeB.png)
+Or if you want to add "more" events' commands and not using a temporary variable to store the percentage:
+![Event code](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeB.png)
 
-Personnellement, voici le résultat que j'obtiens avec ce code :
+Here is the result:
 
-![Rendu](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge.gif)
+![Render](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge.gif)
 
-### Utilisation des évènements de cartes
-Il est possible de se servir [des évènements](https://github.com/RMEx/RME/wiki/Ev%C3%A8nements-relatifs-aux-cartes) de cartes pour construire les jauges de manière plus automatique, pour ne pas avoir à répéter les évènements sur toutes les cartes nécessitant l'affichage de jauges (et que ce soit moins gourmand qu'un des évènements communs en processus parallèle). Par exemple, dans un script situé en dessous des scripts de RME, vous pouvez créer un script vierge "Map Events" dans lequel vous pourriez mettre :
+### Maps' events use
+It is possible to use [maps' events](https://github.com/RMEx/RME-uk/wiki/Maps-related-events) to build gauges in a more automatic way, giving us the opportunity to avoid repeating events on each map where gauge's display is needed (and also to be less greedy than common events in parallel process). For instance, in a script located under RME's ones, you can create a blanck script named "Map Events" in which you can write:
 ```ruby
 map_onload(5, 6, 7, 8, 9, 39){
-  picture_show(1, "jaugeB", 10, 10) # On affiche le fond de la jauge
-  picture_show(2, "jaugeA", 10, 10) # On affiche le contenu de la jauge
+  picture_show(1, "jaugeB", 10, 10) # Displaying the gauge's background
+  picture_show(2, "jaugeA", 10, 10) # Displaying the gauge's content
 }
 
 map_onprogress(5, 6, 7, 8, 9, 39){
-  # Modification du pourcentage de la jauge
+  # Gauge's percentage modification
   picture_zoom_x(2, percent(actor_hp(1), actor_max_hp(1)))
 }
 ```
 
-Pour activer les jauges sur les maps 5, 6, 7, 8, 9 et 39 ;)
+This allows us to activate gauges on maps: 5, 6, 7, 8, 9 and 39 ;).
 
-## Jouer sur la couleur
-Nous avons vu comment créer très simplement une jauge simple. Ce que je vous propose, c'est maintenant de voir comment faire une jauge qui commence verte et qui au moins l'on possède de points de vie, au plus elle devient rouge. Pour ça, nous jouerons sur la teinte de la jauge. Au moyen de la commande `picture_tone` (et de la commande `tone(r, v, b, a)` pour créer une teinte.
-Pour commencer, il faut que le corps de jauge (le fond peut rester identique) soit en noir et blanc pour que la teinte s'applique bien. Nous utiliserons donc : ![Rendu](http://www.biloucorp.com/BCW/Nuki/RME/jaugeNB.png) comme corps de jauge.
+## Playing with coulours
+We have seen how to easily create a simple gauge. What we suggest you now is to see how to make a gauge which starts green and goes redder when the hero n°1 has less and less health points. We will play with the gauge's tone thanks to the command `picture_tone` (and the command `tone(r, v, b, a)` to create a tone).
+Firstly, the gauge's content is black and white in order for the tone to be applied (the background can stay the same way as it is). We will use ![Render](http://www.biloucorp.com/BCW/Nuki/RME/jaugeNB.png) as gauge's content.
 
-### Principe des teintes
-Une teinte est paramétrée par une valeur de rouge, de vert, de bleu et de gris (le gris a une valeur par défaut, ici nous ne nous servirons pas du gris). Les valeurs des teintes vont de -255 à +255 (sauf la valeur de gris, qui elle va de 0 à 255). Typiquement, une image à qui on donnerait la teinte `tone(0, 0, 0)` (le gris vaut par défaut 0), ne changera pas de couleur.
+### Tones principle
+A tone, as defined in RGSS, is parameterised by a red, green, blue and grey (grey is optionnal and has a default value, we won't use gray here). Each tones' value can go from `-255` to `255` (excepting for the gray value which can only go from `0` to `255`). Typically, a picture on which we apply the tone: `tone(0, 0, 0)` (gray equals 0 by default), won't change.
 
-### Principe général
-Pour que notre teinte ait la bonne couleur, il faut que la valeur de vert soit égale au nombre de pourcentage de points de vie et que notre valeur de rouge soit égale au maximum (en l'occurence, 255), moins un pourcentage de points de vie.
-Donc on calcule le pourcentage de points de vie. Cependant, les teintes ne vont pas de zéro à 100, comme les zooms, mais de 0 à 255 (on n'aura pas besoin d'aller dans les négatifs ici). Donc il faut faire un rapport. Pour ça, RME possède une commande `apply_percent(pourcentage, max)`, qui va transformer un pourcentage en une valeur par rapport à un maximum.
-Donc la valeur de vert sera égale à `apply_percent(pourcentage, 255)` et la valeur de rouge sera égale à `255 - apply_percent(pourcentage, 255)`. Si le héros est à 100% de sa vie, le vert vaut 255 et le rouge vaut 255-255, donc zéro. Si le héros est à 0% de sa vie, le vert vaut zéro et le rouge vaut 255.
-Les calculs nécessaires sont :
+### General principle
+In order to specify the good colour for our tone, we need that the green value equals the health points' percentage, and that the red value equals its maximum (here, `255`) minus the health points' percentage. However, as told previously, tones won't go from `0` to `100` (like zooms) but from `0 to `255` (we won't have to use negative integers here). So we have to apply a cross multiplacation to get the green and red value. RME provides the command `apply_percent(percentage, max)`, which converts a percentage into a value compared to a maximum.
+Therefore, green value equals `apply_percent(pourcentage, 255)` and the red value equals `255 - apply_percent(pourcentage, 255)`. If the hero is at full life, green will equal `255` and red `255-255`, so `0`. If the hero is dead, green will equal `0` and red `255`.
+Required computations are:
 ```ruby
-pourcent = percent(actor_hp(1), actor_max_hp(1)) # On calcule le pourcentage de vie
-valeur_vert = apply_percent(pourcent, 255) # On applique ce pourcentage à 255 ce qui donne la valeur de vert
-valeur_rouge = 255 - valeur_vert # La valeur de rouge est égal à 255 moins la valeur de vert
-picture_zoom_x(2, pourcent) # On applique le changement de zoom
-picture_tone(2, tone(valeur_rouge, valeur_vert, 0)) # On change la teinte !
+percent = percent(actor_hp(1), actor_max_hp(1)) # We compute health points' percentage
+green_value = apply_percent(pourcent, 255) # We apply this percentage to 255, which gives the green value
+valeur_rouge = 255 - valeur_vert # The red value equals 255 minus the green value
+picture_zoom_x(2, pourcent) # Zoom modification
+picture_tone(2, tone(valeur_rouge, valeur_vert, 0)) # Tone's modification !
 ```
-Ce qui donne :
+Which gives:
 ![Code évènementiel](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeC.png)
-et pour lequel nous pouvons avoir ce petit aperçu :
+and here is what it looks like:
 
 ![Rendu](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge2.gif)
 
 ## Conclusion
-Ce tutoriel sent un peu le réchauffé, cependant, il évoque certaines notions de passage d'arguments et prouve de la flexibilité héritée (de l'EE) de RME pour le traitement d'image. Je vous invite, pour l'exercice à essayer de reproduire ces jauges sans RME (ou sans l'EE) et vous verrez que c'est tout de suite moins rigolo :)
-Avec un peu d'originalité et en se servant de ce que RME offre pour le traitement d'image, vous pouvez faire des choses assez dynamiques. Comme par exemple... ceci :
+This tutorial covers certain notions of argumens' passing and proves the inherited flexibility (from the Event Extender) of RME about pictures' processing. We are suggesting you to reproduce theses gauges without RME (or the Event Extender) as an exercise to see how much it is really painful.
+With a bit of originality and using what RME provides for pictures' processing, you are able to make dynamical things. Something like... this, for instance:
 
-![Rendu](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge34.gif)
-
-(Normalement ça tremble !!! mais le gif ne le rend pas très bien :D)
+![Render](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge34.gif)
+(It is supposed to shake !!! but the gif does not render it really well :D)
