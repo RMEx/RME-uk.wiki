@@ -1,19 +1,19 @@
-Les ajouts apportés à RPG Maker par RME (les variables locales, les labels et plus d'expressivité sur les interrupteurs locaux) pose un soucis pour les déclencheurs d'évènements.
+RME's additions to RPGMaker (local variables, tags and more expressivity with local switchs) raise a problem concerning events' triggering.
 
-En effets, les conditions de déclenchements des évènements sont limités à l'usage de variables et d'interrupteurs. On regrette l'absence de condition `Si script` dans les conditions d'enclenchement des évènements. Pour ce faire, RME dispose d'un mécanisme de définition de condition de déclenchement personnalisé qui permet d'évaluer n'importe quelle expression Ruby valide (et donc vérifier n'importe quelle variables, variables locales, interrupteurs et même n'importe quelle commande RME renvoyant un booléen et provocant un rafraîchissement de carte).
+Indeed, events' triggering conditions are restricted to variables and switches use. We can regret the lack of an `If script` condition, in triggering conditions. To answer these kind of problems, RME provides a mecanism to define customized triggering conditions which will evaluates any valid Ruby expression (thus, allowing to verify any variable, local variable, switch or RME's command returning a boolean, and causing a map's refresh).
 
-### Ajouter une condition de déclenchement personnalisé
-Les conditions d'enclenchements doivent être unique par page d'évènement et être **impérativement** la première commande évènement de la page. Il s'agit d'un appel de script de cette forme : `trigger{ici la condition}`.
-Donc par exemple : `trigger{V[10] > 7}` est un déclencheur qui sera valide si la variable 10 est supérieur à 7.
+### Adding a condition to a customized trigger
+Triggering's conditions have to be unique for each event's page and being imperatively the first age's event command. The command looks like that: `trigger{here_is_the_condition}`.
+For instance: `trigger{V[10] > 7}` is a trigger that will be executed once the variable n°10 is strictly above 7.
 
-#### Combinaisons de plusieurs conditions
-Comme on ne peut mettre qu'un seul déclencheur personnalisé par page, il est évidemment possible de combiner des expressions au moyen des opérateurs logiques (évoqués [ici](https://github.com/RMEx/RME/wiki/Syntaxe-revisit%C3%A9e-pour-les-variables-et-les-interrupteurs#opérations-logiques)).
+#### Combinations of several conditions
+As we can define only one customized trigger per page, it is obviously possible to combine expressions thanks to logical operators (mentionned [here](https://github.com/RMEx/RME/wiki/Switches-and-variables)).
 
-#### Relation avec les conditions d'enclenchement initiales
-Si il existe déjà une condition d'enclenchement initiale de RPGMaker, elle se combinera avec la condition personnalisées. Elles seront reliées par un `and`.
+#### Relation with initial triggering conditions
+If there is already a initial triggering condition (defined in RPGMaker), both will be combine and linked with an `and`.
 
-#### Ignorer la condition initiale
-Par défaut, un déclencheur personnalisé complète le déclencheur initial. Il est possible d'occulter le déclencheur initial en utilisant `ignore_left{condition}`, à la place de `trigger`. Dans les évènements classiques, ce n'est absolument pas utile, cependant, plus tard dans ce didacticiel, vous en comprendrez l'utilité.
+#### Ignoring the initial triggering condition
+By default, a customized trigger will add up with the initial trigger, but it is also possible to ignore the initial trigger using the command `ignore_left{condition}`, instead of `trigger`. This is not worth in "casual" events, but you might see its usefulness in other pages.
 
-##### Référencer l'identifiant du receveur
-Il est possible en utilisant `trigger{|id| ... }` ou `ignore_left{|id| ... }` qui rendra au sein du déclencheur la variable `id` accessible. (Qui référence l'ID de l'évènement qui exécute le déclencheur).
+##### Referencing the reciever's ID
+Using `trigger{|id| ... }` or `ignore_left{|id| ... }` you will be able to get access to the current event's (the event where this trigger is defined) ID, through the variable `id`.
