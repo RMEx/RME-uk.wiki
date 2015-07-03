@@ -1,30 +1,30 @@
 #[![RMEx](http://rmex.github.io/images/rmex-shortcut.png)](http://rmex.github.io) RPG Maker Extender
 
-**RME** est le successeur de l'**[Event Extender](http://funkywork.github.io/EE)**.
-Il propose une collection d'outils pour favoriser la personnalisation d'un projet RPG Maker.
-Il est le fruit du travail de plusieurs personnes et toute contribution est la bienvenue.
+**RME** is the **[Event Extender](http://funkywork.github.io/EE)**'s successor.
+It provides a collection of tools in order to support the customization of a RPGMaker project.
+It is the result of many personns' work and any contribution is welcomed.
 
-> Attention, RME n'est pas encore sorti en version beta. Tout ce qui est disponible ici est susceptible de changer dans les jours, semaines à venir.
+> Beware ! RME has not yet been released in beta version. What is available here is susceptible to change in days and weeks to come.
 
 ![Youhou](http://i19.servimg.com/u/f19/17/21/39/59/final13.png)
 
-## Principe général
-L'idée reposant derrière RME (et avant derrière l'EventExtender) est d'utiliser la commande `appeler Script` pour étendre les fonctionnalités offertes par les outils d'évènements. Le fait de passer par l'appel de script permet plus de flexibilité dans les commandes, par exemple, le fait de pouvoir passer des variables à la place de tous les arguments.
-Une collection d'outils complémentaires se greffent au logiciel, et ils seront tous évoqués sur ce site.
+## General principle
+The idea behind RME is the fact of using the command `callScript` to extend features provided par standard event tools. Passing through script call provides more flexibility with commands. For instance, the fact of passing a variable as an argument.
+A complementary collection of RME tools will also be covered in this wiki.
 
-### Pourquoi changer de nom
-Le véritable problème était que le nom EventExtender n'était plus tout à fait pertinent car il étendait plus que la simple couche d'évènement. Suite à une discussion interne, nous avons décidé de limiter l'EventExtender à une simple couche dans un logiciel plus ambitieux.
+### What has motivated a new name
+The big problem was that the name "Event Extender" was no longer relevant in front of what we have done because it was extending more that the plain event layer. After an internal discussion, we came to decide that the Event Extender was a plain layer in a more ambitious application.
 
-### Equipe de développement
-Contrairement à l'EventExtender, RME est un produit issu de la collaboration :
-*    **Grim**: Père de l'EventExtender + développement secondaire
-*    **Nuki**: Chef de projet et développeur principal
-*    **Joke**: Bilou-mastering + développement principal
-*    **Raho**: Ecriture du SDK + développement secondaire
-*    **Mspawn**: Développeur secondaire
-*    **Hiino**: Débogage + développement secondaire (GUI)
-*    **Zangther**: Aide ponctuelle (+développement potentiel du RMEPackage)
-*    **Zeus81**: Aide inestimable
-*    **Ulis**: Multiples corrections orthographiques
+### Development team
+Contrarywise of the Event Extender, RME is the product of cooperation:
+*    **Grim**: Event Extender's founder and subsidiary developer
+*    **Nuki**: Project manager and main developer
+*    **Joke**: Bilou-mastering and main developer
+*    **Raho**: SDK's writer and subsidiary developer
+*    **Mspawn**: Subsidiary developer
+*    **Hiino**: Debugger and subsidiary developer (GUI)
+*    **Zangther**: Punctual developer (and potential developer of RMEPackage)
+*    **Zeus81**: Priceless help provider
+*    **Ulis**: Spelling mistakes checker
 
-Sans oublier la participation plus externe de ParadoxII, Fabien, Siegfried, Testament, Ralph, Lidenvice, Spyrojojo, Avygeil, Roys, Gaetz, Amalrich Von Monesser, Hellper, Verehn, FalconPilote, Ibiky et tous les membres du groupe Skype ayant aidé de près ou de loin ! Désolé pour les personnes oubliées, n'hésitez pas à nous faire un signe pour étayer cette liste !
+Without forgetting the external help of ParadoxII, Fabien, Siegfried, Testament, Ralph, Lidenvice, Spyrojojo, Avygeil, Roys, Gaetz, Amalrich Von Monesser, Hellper, Verehn, FalconPilote, Ibiky and all the Skype's group member having helped from near and far ! We apologize for forgotten guys, don't hesitate to mention it in order to extend this list !
