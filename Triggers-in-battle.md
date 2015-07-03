@@ -1,13 +1,12 @@
-> Cet élément fait partie de l'**incubateur**, il n'est donc pas "techniquement" achevé et validé.
+> This element is a part of the **incubator**, it is not "technically" achieved and validated.
 
-Cet ajout rend la customisation du système de combat de base possible. Il ne s'agit que d'une annotation pour dire qu'un évènement commun s'exécute en **comme un évènement en processus parallèle** durant un combat. On appelle ça un **court-circuitage** car on peut injecter des évènements riches (comme des affichages d'images) en cours de combat.
+This addition makes the basic combat's system customization possible. It only consists in annotations, telling a common event to execute itself as if it was **an event in parallel process** during battle. We call that a **short circuit** because we can inject substential events (like pictures' displaying) during battle.
 
-## Transformer un évènement commun en court-circuit
-Il est important de noter, comme dit dans l'introduction de ce paragraphe, que si on définit un évènement commun comme un court-circuit, il devient automatiquement "processus parallèle" durant le combat.
-Pour le rendre concurrent à un combat, il suffit que la première ligne soit : `in_battle`. (Dans un appel de script).
-**Un évènement commun qui commence par `in_battle` n'est plus appelable ou exécutable ailleurs qu'en combat**.
+## Altering a common event in short circuit
+It is really important to keey in mind that, as stated in this page's introduction, if we define a common event as a short circuit, it automatically becomes a "parallel process" during battle. Therefore, in order to make that happen, only add the command `in_battle` (thanks to a script call) as the first line.
+**Be aware that a common event starting whith `in_battle` will no longer be callable or executable anywhere but in combat**.
 
-### Spécialiser sa condition
-Comme pour les déclencheurs personnalisés, il est possible de spécialiser un déclencheur. Par exemple : `in_battle{ V[1] == 9 }` ne déclenchera l'évènement dans les combats que si la variable 1 est égale à 9.
+### Condition's specialization
+As for custom triggers, you can specialize a "in battle trigger". For instance: `in_battle{ V[1] == 9 }` will trigger the event in combat only if the variable n°1 equals 9.
 
-Il est possible de restreindre un court-circuit à certains "groupes" de monstres. En utilisant la commande `current_troop`, par exemple `in_battle{ current_troop > 10 }` rendra l'évènement valide pour tous les combats dont le groupe a un ID supérieur à 10.
+You can also restrict a short circuit to given enemies' troops, using the command `current_troop`, for instance `in_battle{ current_troop > 10 }` states that this event will only be executed if the player is facing a troop of enemies whose ID is above 10.
