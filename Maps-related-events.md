@@ -1,16 +1,18 @@
-Il est très courant de vouloir exécuter un évènement au chargement de certaines cartes. RME possède un système assez simple à utiliser pour exécuter une série de commandes RME dès qu'une carte est chargée.
+We are often wanting to execute an event at specific maps' loading. RME provides a handy system to execute a commands' series when one given map is loaded.
 
-Il suffit de créer un emplacement vide dans l'éditeur de scripts, en dessous de RME, que vous pouvez par exemple nommer `Map Onload Events`. C'est dans cet emplacement que vous pourrez écrire des évènements à exécuter au déclenchement d'une carte. Par exemple :
+In order to do that, you only have to create a blank script (that you can name `Map Onload Events` for instance) under RME's ones, in the scripts' editor. That is in this script that you will be able to write events that will be executed at map's launch. For instance:
 
 ```ruby
 map_onload(1) do
-   # Ici vous pouvez mettre toutes les commandes RME
+   # Here you can use every RME's command that you want
 end
 ```
 
-Au chargement de la carte 1, toutes les commandes présentes entre `do` et `end` seront exécutées.  Vous pouvez placer autant de onload que vous le désirez.
+At map n°1's loading, every command stated between `do` and `end` will be executed. You are able to write as many `map_onload` as you want.
 
-Admettons que je désire, pour la map2, charger le panorama de la map2 et afficher un effet de lumière au chargement de cette dernière, mais aussi, par exemple, qu'en arrivant sur la map3, vous désireriez attribuer à la variable 19, la valeur 27:
+Assuming that we want to:
+	* show a parallax and a light effect at map n°2's loading,
+	* set the variable n°19 to 27 at map n°3's loading.
 ```ruby
 map_onload(2) do
    parallax_show(1, "panorama_map2", 100)
@@ -22,28 +24,28 @@ map_onload(3) do
 end
 ```
 
-### Sélection multiple de cartes
-Il est possible de généraliser un comportement pour plusieurs cartes. Par exemple :
+### Multiple selection of maps
+We are also able to generalize a behaviour for several maps at once. For instance::
 ```ruby
 map_onload(1,2,3,4,5) do
    V[2] = player_x
    V[3] = player_y
 end
 ```
-Cette commande fera que chaque fois que les maps1, 2, 3, 4, et 5 seront chargées, les variables 2 et 3 prendront les coordonnées du joueur.
+This will respectively set the variables n°2 and n°3 to the player's x and y coordinates, each time one of the maps n°1, n°2, n°3, n°4 or n°5 is loaded.
 
-### Sélection universelle
-Il existe un sélecteur un peu particulier, `:all` qui permet de pointer toutes les maps. Par exemple :
+### Selecting all maps
+RME provides a selector: `:all` that points on every maps. For instance:
 ```ruby
 map_onload(:all) do
    pictures_clear
    parallaxes_clear
 end
 ```
-Cette commande efface toutes les images et les panoramas au chargement d'une nouvelle carte.
+This will clear (delete) all pictures and parallaxes for every map's load.
 
-### Note sur les priorités
-On peut appeler autant de onload que l'on désire. Donc cette succession de commandes est parfaitement valide:
+### Notes about priorities
+We can call as may `map_onload` as we want. Thus, this series of commands is pretty valid:
 ```ruby
 map_onload(1) do
    pictures_clear
@@ -52,10 +54,10 @@ map_onload(1) do
    parallaxes_clear
 end
 ```
-Cependant, c'est **toujours** le premier onload défini qui sera exécuté en premier. Par contre les sélections universelles seront toujours appelées **en tout premier**.
+However, that's **always** the first `map_onload` described that will be first executed. In the other hand, `map_onload(:all)` will always be executed **the very first**.
 
-### Evènements continus
-Au delà de pouvoir exécuter une succession de commandes au démarrage de la carte, il est aussi possible d'exécuter une succession de commandes en parallèle, durant l'exécution d'une carte. Par exemple :
+### Continuous events
+Beyond executing a series of commands at map's loading, it is also possible to execute a series of commands in parallel during the map's execution thanks to the command `map_onprogress`. For instance:
 ```ruby
 map_onload(:all){
    picture_show(20, "cursor")
@@ -66,4 +68,4 @@ map_onprogress(:all){
    picture_move(20, V[1], V[2], 100, 100, 1, false)
 }
 ```
-Affichera l'image "cursor" en chargement de carte, puis en parallèle, les coordonnées de la souris seront placées dans les variables 1 et 2, et l'image cursor sera déplacée au coordonnées de la souris.
+The picture named "cursor" will be displayed at map's loading. Then, in parallel, mouse's coordinates will be put into variables n°1 and n°2, and the "cursor"'s picture will be moved to these coordinates.
