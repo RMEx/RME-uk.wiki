@@ -1,31 +1,31 @@
-Il est parfois intéressant de pouvoir débuter le jeu sur une carte plutôt que sur l'écran titre. Notamment pour tester plus vite, ou alors pour faire un "splashscreen" ou encore créer son propre écran titre en évènement. RME dispose d'une manière élégante et simple de démarrer ailleurs que sur l'écran titre.
+Sometimes, it is interesting to start the game on a map rather than on the titlescreen. Especially to try things out faster, or to make a "splash screen", or to create your own titlescreen via events. RME provides an elegant and simple way to start your game somewhere else than the standard titlescreen.
 
-Il est intéressant de relire [cette partie](Base-de-donn%C3%A9es-extensible) pour comprendre comment modifier le passeur d'écran titre.
+It could be handy to read [this section](Base-de-donn%C3%A9es-extensible) to fully understand how to modify the titlescreen's skipper.
 
-## Utilisation de la base de données étendue
-Comme beaucoup de fonctionnalités complémentaires, la configuration du passeur d'écran titre passe par la base de données étendue. Rendez-vous dans le fichier `Database/tables/ISkipTitle.csv` de votre projet pour paramétrer le passeur d'écran titre. En effet, en ouvrant ce fichier, vous devriez voir ceci :
+## Extended database's usage
+As of many additionnal features, titlescreen's skipper's configuration is made through the extended database. Open the file `Database/tables/ISkipTitle.csv` in order to configure the titlescreen's skipper. You should see something like this:
 
 ![Skiptitle](http://www.biloucorp.com/BCW/Nuki/RME/skiptitle1.png)
 
-Cette table est un peu particulière car elle ne peut contenir qu'un seul enregistrement et les seuls champs modifiables sont : `activate`, `x`, `y`, `map_id`. Si vous changez le premier champ `options`, qui contient normalement `SkipTitle`, **le projet plantera !**.
+This table is a bit particular considering the fact that it can only store a single record and only the following fields are alterable: `activate`, `x`, `y`, `map_id`. If you modify the first field (named `options`) which usually contains the value `SkipTitle`, **the project will crash !**
 
-Pour rendre le passeur d'écran titre efficient, il suffit de mettre le champ `activate` à true et de paramétrer la case sur laquelle le héros doit se rendre en changeant `x` et `y` ainsi que de modifier la map de départ en changeant `map_id`. Si une map n'existe pas, le passeur d'écran titre pointera vers l'écran titre classique.
+In order to activate the titlescreen's skipper, you have to set the field `activate` to `true` and tell where the hero has to be put: `x` and `y` coordinates (in the corresponding columns), and the map's ID (in `map_id`'s column). If the given map does not exist, the titlescreen's skipper will point on the classic titlescreen.
 
-## Créer un splash screen
-On voudrait voir apparaître le logo de notre superbe équipe avant l'écran titre. Par exemple "Biloucorp". Il suffit de paramétrer le passeur d'écran titre pour qu'il pointe vers une carte qui déclencherait, par exemple, l'évènement en processus parallèle suivant :
+## Creation of a splash screen
+Let's take the following situation: we want to display our wonderful team's logo before the titlescreen. For instance: "Biloucorp". First, we will have to configure the titlescreen's skipper (as seen in the previous paragraph) in order to point to a map which triggers this kind of event in a parallel process:
 
 ![Skiptitle](http://www.biloucorp.com/BCW/Nuki/RME/skiptitle2.png)
 
-L'évènement est très simple, mais à vous d'imaginer ce que vous pourriez en faire.
+This event is very basic, it's up to you to think about what you can do :).
 
-## Un écran titre minimaliste
-Un autre exemple serait la création d'un écran titre "custom". Voici un système **extrêmement** minimaliste d'écran titre (On admet que le héros est paramétré transparent dans la base de données) :
+## A minimalist titlescreen
+Another example of the titlescree's skipper usage would be the creation of a customized titlescreen. Here is an **extremely** minimalist titlescreen's system (we consider the fact that the hero is configured as transparent in the database):
 
 ![Skiptitle](http://www.biloucorp.com/BCW/Nuki/RME/skiptitle3.png)
 
-C'est bien sûr un exemple très simple, mais qui permet de saisir la base de la création d'un système d'écran titre.
+This is obviously a very basic example, however it gives you an insight on the creation of a titlescreen's system.
 
-## Arriver directement sur la carte où la position de départ a été définie
-Pour ça il suffit de faire un évènement en processus parallèle ou automatique sur la carte pointée par le passeur d'écran titre qui appelle la commande `start_new_game`.
+## Starting the game (with the hero) where the starting position has been defined in the titlescreen's skipper configuration
+In order to do that, you only have to create an event in parallel process (or automatic), which call the command `start_new_game`, in the map pointed by the titlescreen's skipper.
 
-> Vous pouvez évidemment désactiver le passeur d'écran titre en mettant, dans la base de données, `false` pour le champ `activate`.
+> You are obviously able to deactivate the titlescreen's skipper through setting the field `activate` to `false`, in the database (file: `Database/tables/ISkipTitle.csv`).
