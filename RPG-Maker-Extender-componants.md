@@ -1,48 +1,48 @@
-Contrairement à l'EventExtender, RME est décomposé en plusieurs parties (scripts) compilées avec [RMEBuilder](https://github.com/funkywork/RMEBuilder).
+Contrarywise to the EventExtender, RME is composed of several parts (scripts) compiled with [RMEBuilder](https://github.com/funkywork/RMEBuilder).
 
-Afin de mieux comprendre le rôle de chaque partie (composante) ainsi que leurs relations, voici la description de de toutes les composantes de RME :
+In order to understand the role of each part (component) and their relations, here is the description of all RME's components:
 
 ### RME.SDK
-> Noyau de RME, il s'agit de la collection d'outils destinée à la construction des autres éléments de RME. C'est la couche la plus abstraite et la moins proche de l'utilisateur.
+> RME's kernel, the collection of tools used to build the other elements of RME. It is the most abstract and less user-friendly layer.
 
-Dans le fichier : [/src/SDK.rb] (https://github.com/RMEx/RME/blob/master/src/SDK.rb)
+Corresponding file: [/src/SDK.rb] (https://github.com/RMEx/RME/blob/master/src/SDK.rb)
 
 ### RME.Database
-> Décrit les deux bases de données complémentaires à RPGMaker. Le fichier est situé si haut dans la hiérarchie car certains éléments internes sont décrits grâce à la base de données statique.
+> Describe the two additional databases to RPGMaker. This file is located this high in the hierarchy because some internal elements are described thanks to the static database.
 
-Dans le fichier : [/src/Database.rb] (https://github.com/RMEx/RME/blob/master/src/Database.rb)
+Corresponding file: [/src/Database.rb] (https://github.com/RMEx/RME/blob/master/src/Database.rb)
 
 ### RME.Internal
-> Décrit les structures de données internes à RME, notamment les tables de la base de données statiques qui servent à la description d'éléments du système.
+> Describes the RME's internal data's structures, especially the static database's tables wich describe system's elements.
 
-Dans le fichier : [/src/Internal.rb] (https://github.com/RMEx/RME/blob/master/src/Internal.rb)
+Corresponding file: [/src/Internal.rb] (https://github.com/RMEx/RME/blob/master/src/Internal.rb)
 
 ### RME.EvEx
-> L'**Event Extender**, une collection d'outils pour faciliter l'Event-Making.
+> The **Event Extender**, a collection of tools to ease Event-Making.
 
-Dans le fichier : [/src/EvEx.rb] (https://github.com/RMEx/RME/blob/master/src/EvEx.rb)
+Corresponding file: [/src/EvEx.rb] (https://github.com/RMEx/RME/blob/master/src/EvEx.rb)
 
 ### RME.Commands
-> Les **commandes Event Extender**, soit les commandes utilisant l'Event Extender pour faciliter l'Event Making.
+> **Event Extender commands**, commands using the Event Extender in order to ease Even-Making.
 
-Dans le fichier : [/src/Commands.rb] (https://github.com/RMEx/RME/blob/master/src/Commands.rb)
+Corresponding file: [/src/Commands.rb] (https://github.com/RMEx/RME/blob/master/src/Commands.rb)
 
 ### RME.Incubator
-> L'incubateur est l'espace où sont écrits les **scripts expérimentaux**. Les éléments de ce fichiers sont susceptibles de changer en cours de développement.
+> The incubator is the space where all **experimental scripts** are writter. Things written inside this file are susceptible to change over development.
 
-Dans le fichier : [/src/Incubator.rb] (https://github.com/RMEx/RME/blob/master/src/Incubator.rb)
+Corresponding file: [/src/Incubator.rb] (https://github.com/RMEx/RME/blob/master/src/Incubator.rb)
 
 ### RME.cmdsEE4
-> Il s'agit simplement de la description des commandes de l'Event Extender 4 pour produire un rapport et générer rapidement les fonctionnalités manquantes dans RME, pour offrir, au minimum, toutes les commandes de l'EE4.
+> It simply consists in the description of the Event Extender 4's commands to produce reports and generates missing features in RME; in order to provide, at least, all the EE4's commands.
 
-Dans le fichier : [/src/EE4Cmds.rb] (https://github.com/RMEx/RME/blob/master/src/EE4Cmds.rb)
+Corresponding file: [/src/EE4Cmds.rb] (https://github.com/RMEx/RME/blob/master/src/EE4Cmds.rb)
 
 ### RME.DocGenerator
-> Ce module sert à générer la documentation décrite dans **RME.Documentation**. Il permet de générer une exportation de la documentation en HTML et en Markdown.
+> This module is used to generate the documentation described in **RME.Documentation** and export it in HTML and in Markdown.
 
-Dans le fichier : [/src/DocGenerator.rb] (https://github.com/RMEx/RME/blob/master/src/DocGenerator.rb)
+Corresponding file: [/src/DocGenerator.rb] (https://github.com/RMEx/RME/blob/master/src/DocGenerator.rb)
 
 ### RME.Documentation
-> C'est dans ce module que sont documentés les classes, modules, méthodes de RME, mais aussi les commandes de l'Event Extender. Cette documentation est ensuite exportée en HTML ainsi qu'en Markdown avec **RME.DocGenerator**.
+> This is inside this module that RME's classes, modules and methods and also Event Extender's commands are documented. This documentation is then exported in HTML and Markdown with **RME.DocGenerator**.
 
-Dans le fichier : [/src/Doc.rb] (https://github.com/RMEx/RME/blob/master/src/Doc.rb)
+Corresponding file: [/src/Doc.rb] (https://github.com/RMEx/RME/blob/master/src/Doc.rb)
