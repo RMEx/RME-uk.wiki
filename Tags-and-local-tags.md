@@ -1,6 +1,6 @@
-Les labels et les labels locaux **fonctionnent exactement** comme les variables et les variables locales à la différence que leur identifiant (l'identifiant de variable dans le cas des labels locaux) sont référencés par des symboles (un mot commençant par `:`, par exemple `:truc`, `:chevre`, `:point_de_vie`) et non par des nombres. 
+Les labels et les labels locaux **fonctionnent exactement** comme les variables et les variables locales à la différence que leur identifiant (l'identifiant de variable dans le cas des labels locaux) sont référencés par des symboles (un mot commençant par `:`, par exemple `:truc`, `:chevre`, `:point_de_vie`) et non par des nombres.
 
-## Syntaxe 
+## Syntaxe
 *   `L[:symbol]` : Accès au label `:symbol`
 *   `L[:symbol] = 10` : Donne 10 comme valeur au label `:symbol`
 *   `SL[:symbol]` : Accès au label local `:symbol`
