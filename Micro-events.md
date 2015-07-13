@@ -1,62 +1,61 @@
-> **Attention**, cette feature a été complètement revue. N'hésitez pas à relire entièrement cette page.
+> **Beware**, this feature has completely been redesigned. Don't hesitate to read back this page.
 
-**Nuki a dit :**
-> Si je devais donner mon avis sur la plus grosse et la plus cool des nouveautés de RME, je pense que ce serait sans aucun doute celle-ci. Bien qu'elle soit l'issue d'une fusion entre tout ce que vous avez pu lire dans les pages précédentes (Custom triggers, commandes et sélecteurs), les micro-évènements vous permettront d'économiser un nombre assez important d'évènements en processus parallèle, tout en gagnant en performance !
+**Nuki said:**
+> If I had to give my two cents on the biggest and coolest RME's new feature, I think that it will be this one. Even if it is the result of a merge between all you could have read in the previous pages (Custom triggers, commands and selectors), micro-events will help you to save an incredible amount of events in parallel process, alongside improving performances !
 
-## Exécuter des portions d'évènements dans certains contextes
-L'idée qui ressort d'un Micro-évènement est de permettre de n'exécuter des portions d'évènements que sous certaines conditions ! Par exemple, je voudrais que chaque fois que je clique sur un évènement, on affiche (au moyen de `p "lol"`) "lol" dans la console. Une solution serait de faire un évènement en processus parallèle avec une boucle etc. Et il faudrait répéter ce code si on veut ce comportement pour plusieurs évènements. Avouez que ce n'est pas très commode.
+## Executing pieces of events in specific context
+The idea that lays behind a micro-event is the fact to execute portion of events in behalf of specific conditions ! For instance, we would like to display "lol" in the console (thanks to: `puts "lol"`) each time we click on an event. One solution would be the creation of an event in parallel process with a loop which check everytime if the event has been clicked or not, etc. Furthermore, we would have to repeat this code if we want this behaviour on other events. This is not quite handy.
 
-### La commande bind
-Concrètement, la commande `bind` permet d'associer à des évènements (au moyen d'un sélecteur), une condition de déclenchement et une portion d'évènement à exécuter si la condition de déclenchement est respectée. Pour reprendre l'exemple cité dans l'introduction, on utilisera cette commande : `bind(0, :click)`. Une fois que cette commande sera exécutée, chaque fois que la condition relative à click sera remplie pour le héros (événement 0), la commande 'p "lol"' sera exécutée".
+### Bind command
+Technically, the `bind` command allows to associate a trigger's condition and a portion of event to execute (if the given condition is checked) to multiple events (thanks to a selector). Let's take back the previous example with the command: `bind(0, :click)`. Once this command will be processed, each time the condition relative to `:click` is checked for the hero (event n°0), the command `puts "lol"` will be executed.
 
-#### Taxinomie de bind
-Nous allons voir maintenant quelle est la forme de cette commande un peu particulière. Concrètement, la voici :
+#### Bind taxonomy
+Now let's see how to call this special command:
 
-`bind(SELECTEUR, TRIGGER, *Nombre_execution)`.
+`bind(SELECTOR, TRIGGER, *Number_of_executions)`.
 
-*    Le sélecteur n'a rien de complexe, vous pouvez vous référer à [cette section](Sélecteurs-d'évènements)
-*    Nom du micro event
-*    Nombre de fois qu'il faut exécuter l'action. Par défaut, le nombre est infini
+*    There is nothign tricky behind the selector's notion, you can refer to [this section](Sélecteurs-d'évènements).
+*    Micro-event's name.
+*    Number of times to execute the action. By default, it is infinite.
 
-##### Sauvegarder un micro-event
-Comme beaucoup de choses dans RME, il faut sauvegarder un micro-évènement. J'ai pris l'habitude de les sauvegarder dans un script vierge au dessus du `main`. La sémantique de l'ajout d'un micro-évènement est :
-
-```ruby
-store_action(:name, trigger{|id| condition sur id}){|id| action sur id}
-```
-Par exemple, si je voulais que chaque fois que l'on clique sur un évènement la console affiche son ID, on pourrait imaginer ceci :
+##### Saving a micro-event
+Like many things in RME, you have also to save micro-events. We have taken the habit to save them in a blank script above `main`. To add a micro-event, the syntax is a the following:
 
 ```ruby
-store_action(:click_to_id, trigger{|id| mouse_click_event?(id)}){|id| p "Oh, l'évènement #{id} a été cliqué !"}
+store_action(:name, trigger{|id| condition on id}){|id| action on id}
 ```
-Et pour démarrer le micro-évènement. Il suffit de faire cet appel de script :
+For instance, if we want to display the corresponding event's ID in the console each time the player click on an event; we could do something like this:
+
+```ruby
+store_action(:click_to_id, trigger{|id| mouse_click_event?(id)}){|id| p "Oh, the event n°#{id} has been clicked!"}
+```
+Starting this micro-event is as simple as calling the following script:
 ```ruby
 bind(all_events, :click_to_id)
 ```
-Une fois que cet évènement est lancé, chaque fois qu'un évènement sera cliqué, la console affichera le message.
-##### Exemple d'utilisation
-Par exemple, si nous désirons connaître le dernier évènement sur lequel la souris a cliqué, il suffirait de créer un écouteur sur tous les évènements :
+Once this event is processed, each time an event is clicked, the console will display the message.
+##### Examples
+For instance, if we want to know the last event on which the mouse has clicked, we will have to put a listener on every event:
 
 `bind(all_events, :click){|id| V[5] = id}`
 
-Chaque fois qu'un évènement sera cliqué, la variable 5 prendra l'ID de l'évènement cliqué.
+Each time an event is clicked, the variable n°5 will take the ID corresponding to the clicked event.
 
-Un autre exemple (un peu étrange), serait : Chaque fois que je clique sur un évènement, je veux que l'image 1 reçoive un effet miroir :
+Another example (a little bit strange), would be: Each time I click on an event, I want to put a mirror effect on the picture n°1.
 
 `bind(all_events, :click){|id| picture_flip(1)}`
 
-#### Durée de vie
-Il est possible d'ajouter une durée de vie à un micro-évènement. En ajoutant un troisième paramètre au `bind`, comprenant le nombre d'exécutions possibles **par évènement**.
+#### Life span
+Through adding the number of possible executions **per event** (as the third parameter of the command `bind`); you are able to allocate a life span on a micro-event.
 
-### La commande unbind
-Il est évident que la commande `unbind` permet de délier un Micro-évènement. En effet `unbind(SELECTOR)` déliera tous les Micro-évènements de tous les évènements pointés par le sélecteur. Cependant, il est possible de spécifier quel Micro-évènement délier en passant en second argument le nom du sélecteur à délier. Par exemple `unibind(selector, :press)` déliera de tous les évènements pointés par le sélecteur, le Micro-évènement `:press`.
+### Unbind command
+Obviously, the `unbind` command allows to unbind a micro-event. In fact `unbind(SELECTOR)` unbinds all the micro-events of all events pointed by the given selector. However, it is possible to specify the micro-event to unbind through giving (as second parameter) the selector's name to unbind. For instance, `unbind(selector, :press)` unbinds the micro-event `:press` from all events pointed by the given selector.
 
-### Construire vos propres déclencheurs
+### Building your own triggers
 
-*    Le nom de déclencheur est obligatoire pour pouvoir supprimer l'évènement via la commande `unbind`.
-*    Le `trigger` est identique aux [déclencheurs personnalisés](Custom-triggers), si ce n'est que la variable `id` permet de travailler sur l'évènement courant.
+*    The name of a trigger is a mandatory in order to delete the event through the command `unbind`.
+*    The `trigger` is identical as [custom triggers](Custom-triggers), excepting the fact that the variable `id` allows you to work on the current event.
 
 ## Conclusion
-Même si l'usage des Micro-évènements peut paraître très complexe, je suis intimement convaincu qu'ils sont un véritable plus pour faciliter l'Event-Making, tout en proposant un véritable gain de performance (car ils sont plus légers à exécuter que des évènements en processus parallèles).
-Ils peuvent être déclarés dans les `map_onload` ou dans un évènement en processus parallèle qui se supprime après. Et peuvent réellement faire gagner beaucoup de temps.
-De mon point de vue, c'est la fonctionnalité la plus novatrice de RME.
+Even if micro-events usage might seem complex, we are intimatelyconvinced that they offer advantages to ease Event-Making, alongside proposing a performances' improvement (because they are lighter to execute than events in parallel process).
+They can be declared in `map_onload` or in an event in parallel process which deletes itself afterwards. This feature can save you a lot of time.
