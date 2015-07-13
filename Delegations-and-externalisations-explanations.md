@@ -1,86 +1,86 @@
-Dans cette section, nous allons évoquer deux concepts permettant, dans certains cas, de diminuer fortement votre nombre de ligne. Il s'agit des délégations, pour déléguer à un attribut, une méthode, et des externalisations, pour importer un objet Callable comme une méthode de la classe.
+In this section, we will evoke two concepts allowing, in certain cases, to drastically reduce your number of lines. These concepts are delegations (to deletage an attribute, a method) and externalizations (to import a Callable object as class's method).
 
-## Délégation
-La délégation consiste à déléguer, au sein d'une classe, une méthode pointée par une instance. Par exemple, imaginons ces deux classes :
+## Delegation
+Delegation consists in delegating, within a class, a method pointed by an instance. For instance, let's take a look at these two classes:
 
 ```ruby
-# Représente un simple véhicule capable
-# de klaxonner
+# Represents a simple vehicule which is
+# able to honk
 class Vehicule
-  def klaxonner
+  def honk
     p "Pouuuuuet Pouuuuuuet"
   end
 end
 
-# Humain conduisant
-class Conducteur
+# Human who drives some vehicule
+class Driver
   def initialize
     @vehicule = Vehicule.new
   end
 end
 ```
 
-> Comment faire pour que le conducteur puisse klaxonner?
+> How to make the conductor honking its vehicule ?
 
-Il existe plusieurs manières. La première serait de rendre l'attribut `@vehicule` accessible, au moyen de `attr_reader`. Et il suffirait de faire `monInstanceDeConducteur.vehicule.klaxonner`. Ou alors créer une méthode qui appellerait la méthode klaxonner du véhicule. Par exemple :
+Several ways exist. The first one will be to put the `@vehicule` attribute accessible from outside the class thanks to `attr_reader`. Then we will only have to do: `myInstanceOfDriver.vehicule.honk`. Another will be to define a method which will call the `honk` method of the `@vehicule` attribute; like this:
 
 ```ruby
-# Humain conduisant
-class Conducteur
+# Human who drives some vehicule
+class Driver
   def initialize
     @vehicule = Vehicule.new
   end
-  def klaxonner
-    @vehicule.klaxonner
+  def honk
+    @vehicule.honk
   end
 end
 ```
-### Usage des delegates
-Le SDK de RME propose une alternative tout de même plus élégante. Il s'agira de spécifier, directement dans la classe que l'on délègue la méthode klaxonner à une instance pointée. Sa forme est :
-`delegate :attribut, :methode_pointée`
+### Use of delegations
+RME's SDK provides an to do this thing in more elegant way. Actually we will specify, directly inside the class, that the `honk` method will be delegated to a pointed instance. The syntax is the following:
+`delegate :attribute, :pointed_method`
 
 ```ruby
-# Humain conduisant
-class Conducteur
-  delegate :@vehicule, :klaxonner
-  def initialize
-    @vehicule = Vehicule.new
-  end
-end
-```
-A l'usage, il est possible de faire : `instanceDeConducteur.klaxonner`.
-Il est possible d'ajouter un paramètre à la méthode `delegate` qui changera le nom de la méthode au moment de la délégation. Par exemple :
-
-
-```ruby
-# Humain conduisant
-class Conducteur
-  delegate :@vehicule, :klaxonner, :faire_pouetpouet
+# Human who drives some vehicule
+class Driver
+  delegate :@vehicule, :honk
   def initialize
     @vehicule = Vehicule.new
   end
 end
 ```
-Qui s'utilisera de cette manière : `instanceDeConducteur.faire_pouetpouet`.
-Bien sûr, il est possible de pointer vers une méthode plutôt qu'un attribut. Par exemple, ce code est aussi valide :
+In use, you will be able to do this: `myInstanceOfDriver.honk`.
+It is also possible to add a third paramater to the `delegate` method that will change the name of the method when it will be delegated. For instance:
+
 
 ```ruby
-# Humain conduisant
-class Conducteur
+# Human who drives some vehicule
+class Driver
+  delegate :@vehicule, :honk, :make_some_noise
+  def initialize
+    @vehicule = Vehicule.new
+  end
+end
+```
+Which we be used like this: `myInstanceOfDriver.make_some_noise`.
+Of course, it also possible to point towards a method rather than an attribute. The following code is also valid.
+
+```ruby
+# Human who drives some vehicule
+class Driver
   attr_reader :vehicule
-  delegate :vehicule, :klaxonner
+  delegate :vehicule, :honk
   def initialize
     @vehicule = Vehicule.new
   end
 end
 ```
 
-### Déléguer les accesseurs et les mutateurs
-Il arrive que parfois, il faille déléguer les accesseurs et les mutateurs. C'est le cas, notamment pour une extension de la classe Viewport.
-> Imaginons que nous voulions accéder directement aux propriétés du `Rect` qui positionne un Viewport, sans passer par l'attribut `rect`. Pour qu'il soit plus facile à manipuler. Avec ce que nous venons de voir, nous pourrions facilement proposer ceci :
+### Delegating getters and setters
+Sometimes it happens that we need to delegate getters and setters. That's especially the case for one of Viewport's extension.
+> Let's imagine that we want to retrieve the property of the `Rect` which positions a `Viewport`, without having to use the `rect` attribute. In order to be handier, with what we have previously seen, we could easily do something like that:
 
 ```ruby
-# Extension de la classe Viewport
+# Viewport's class extension
 class Viewport
   delegate :rect, :x
   delegate :rect, :x=
@@ -92,10 +92,10 @@ class Viewport
   delegate :rect, :height=
 end
 ```
-Cependant, c'est un peu trop redondant à mon goût, c'est pour ça que RME est doté d'une généralisation sur les accesseurs et les mutateurs :
+However, that's quite redundant ! That's why RME provides a generalization about getters and setters:
 
 ```ruby
-# Extension de la classe Viewport
+# Viewport's class extension
 class Viewport
   delegate_accessor :rect, :x
   delegate_accessor :rect, :y
@@ -103,10 +103,10 @@ class Viewport
   delegate_accessor :rect, :height
 end
 ```
-Cette méthode délègue la méthode `attribut` et `attribut=`. Pour ceux qui trouvent encore ceci trop redondant, vous pouvez vous servir des tableaux pour raccourcir encore plus ce code (cependant, je trouve ça trop illisible) :
+This method delegate the method `attribute` (reader/getter) and `attribute=` (writter/setter). For those of you who consider this still redundant, you can use arrays in order to shorten even more the code (however, that's a bit unreadable):
 
 ```ruby
-# Extension de la classe Viewport
+# Viewport's class extension
 class Viewport
   [:x, :y, :width, :height].each do |attr|
     delegate_accessor :rect, attr
@@ -114,12 +114,13 @@ class Viewport
 end
 ```
 
-#### Aperçu général
+#### Global preview
 
 ```ruby
-# Extension de la classe Viewport
+# Viewport's class extension
 
-# Sans les délégates (et encore, là je fais tout en une seule ligne ;) )
+# Without delegations (and even there each methods
+# are defined on one line)
 class Viewport
   def x;          rect.x;           end
   def y;          rect.y;           end
@@ -131,7 +132,7 @@ class Viewport
   def height=(v); rect.height = v;  end
 end
 
-# Avec délégate
+# With delegations (delegate)
 class Viewport
   delegate :rect, :x
   delegate :rect, :x=
@@ -143,7 +144,7 @@ class Viewport
   delegate :rect, :height=
 end
 
-# Avec délégate_accessor
+# With delegate_accessor
 class Viewport
   delegate_accessor :rect, :x
   delegate_accessor :rect, :y
@@ -151,7 +152,7 @@ class Viewport
   delegate_accessor :rect, :height
 end
 
-# De manière très courte
+# The short way
 class Viewport
   [:x, :y, :width, :height].each do |attr|
     delegate_accessor :rect, attr
@@ -159,36 +160,35 @@ class Viewport
 end
 ```
 
-## Externalisation
-L'externalisation est moins pratique (ou en tout cas moins utilisée) que la délégation. Elle consiste à transformer un objet qui peut être appelé au moyen de `call`, soit les `lambdas`, les `Procs` et les `Methods` en une méthode de la classe qui l'externalise. Voici quelques exemples :
+## Externalization
+Externalization is less handy (or less used) than delegation. It mainly consists in transforming an object thanks to `call`, whether `lambdas`, `Procs` and `Methods` as a method of the class which externalize it. Here are some examples:
 
 ```ruby
 module Win32API
-  # Méthode pour renvoyer la position x, y dans un buffer
-  # de la souris
+  # Method to return the x,y position in the mouse's buffer
   GetCursorPos = self.new('user32', 'GetCursorPos', 'p',  'i')
 end
 
-# Classe qui importe cette méthode
-class Souris
-  # Importation de la méthode
+# Class which imports this method
+class Mouse
+  # Method's importation
   externalize Win32API::GetCursorPos, :get_cursor_position
-  # La classe Souris possède maintenant une méthode get_cursor_position
+  # The Mouse class has from now on a method get_cursor_position
 end
 
-# Autre exemple avec une lambda qui renvoie le carré d'un nombre
+# Other example with a lambda that return the square of a number
 TEST = lambda{|x| x*x}
 class Fixnum
   class << self
     externalize TEST, :square
   end
 end
-# On peut maintenant utiliser Fixnum.square(x) qui renverra x*x
+# From now on, we can use Fixnum.square(x) which will return x*x
 ```
-Concrètement, dans RME, généralement, on ne se sert des externalisations que pour séparer les constantes qui pointent vers des appels de `Win32API` et produire une conversion en méthode.
+Concretely, in RME, we mainly used externalizations only to separate constants which are pointing towards `Win32API`'s calls and in order to convert it into a method.
 
-## Isolation du code
-Voici la portion de code correspondant à l'insertion des Délégations et des Externalizations, il suffit de l'insérer dans un projet pour bénéficier de ces outils. (Si vous travaillez sur RME, ils sont déjà inclus et il n'est pas nécéssaire de les répéter):
+## Code's isolation
+Here is the code's portion corresponding the the insertion of Delegations and Externalizations. If you want to use these tools without RME (it is already included with RME), you can insert it into your project.
 
 ```ruby
 
@@ -244,4 +244,4 @@ class Object
   end # End of Object.self
 end
 ```
-Ce code est évidemment libre d'usage.
+This code is obviously free of use.
