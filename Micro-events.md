@@ -14,7 +14,7 @@ Now let's see how to call this special command:
 
 `bind(SELECTOR, TRIGGER, *Number_of_executions)`.
 
-*    There is nothign tricky behind the selector's notion, you can refer to [this section](Sélecteurs-d'évènements).
+*    There is nothign tricky behind the selector's notion, you can refer to [this section](Events-selectors).
 *    Micro-event's name.
 *    Number of times to execute the action. By default, it is infinite.
 
