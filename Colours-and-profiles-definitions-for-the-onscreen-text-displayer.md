@@ -1,12 +1,12 @@
-Cette partie présente un usage de la base de données et de deux de ses tables internes (donc définies par RME et pas par un utilisateur).
+This section covers use of the extended database and two of its internal tables (these are tables defined by RME and not by the user).
 
-## L'afficheur de textes à l'écran
-RME possède une série de commandes pour [afficher du texte à l'écran](https://github.com/RMEx/RME/blob/master/doc/command_text.md). Ces commandes requièrent parfois l'usage d'un profil et/ou de couleurs. Les profils et les couleurs sont stockés dans la base de données statique pour être facilement définissables et modifiables. Nous allons voir comment créer des couleurs et des profils de textes.
+## The onscreen text displayer
+RME provides a series of commands in order to [display text on screen](https://github.com/RMEx/RME/blob/master/doc/command_text.md). These commands sometimes require the use of a profile and/or a colour. Profiles and colours are stored in the static database in order to be easily definable and updatable. Let's see how to create texts' colours and profiles.
 
-> Lors de l'exécution du jeu (en mode éditeur), RME construit, si elles n'existent pas, la table `IColor` et `ITextProfile`. En général, lorsqu'une table commence par `I`, c'est que c'est une table qui sert le système. C'est dans ces tables qu'il est possible de définir des couleurs ou des profiles de textes.
+> During the game's execution (in editor mode), RME builds the table `IColor` and `ITextProfile` if they do not exist. Usually, when a table is prefixed with the letter `I` that means that the table is an internal one and is used by RME's system. That's in these tables that we will define new texts' colours and profiles.
 
-### Créer une couleur
-Premièrement, voyons le schéma de la table `IColor` :
+### Creating a colour
+Firstly, let's look on the table `IColor`'s schema:
 
 ```ruby
 class IColor < Static::Table
@@ -18,14 +18,14 @@ class IColor < Static::Table
 end
 ```
 
-Cette table est dotée d'un champ de type chaîne de caractères, correspondant au nom, qui est aussi la clé primaire, et de quatre champs entiers correspondant respectivement aux valeurs de rouge, vert, bleu et à la valeur de transparence (255 étant opaque, 0 étant invisible). Pour ajouter une couleur, il suffit donc de se rendre dans le fichier `Database/tables/IColor.csv` (en ouvrant le fichier, vous devriez voir que des couleurs ont déjà été enregistrées) et d'ajouter une ligne, de cette manière :
+This table has five fields. The first one: `:name` is a sequence of characters identifying one colour from another (that's what we call a primary key); and the four other fields are integers corresponding to the value of red, green, blue and transparency (255=opaque, 0=transparent) used to define the colour. Adding a new colour is as simple as adding a new line in the file `Database/tables/IColor.csv` (when you will open it, you will see that some colours have already been defined), just like this:
 
-![Un petit gif](http://biloucorp.com/BCW/Nuki/RME/exColor.gif)
+![A little gif](http://biloucorp.com/BCW/Nuki/RME/exColor.gif)
 
-En exécutant votre projet (depuis l'éditeur) les deux couleurs auront été ajoutées dans la liste des couleurs disponibles.
+Through executing your project (from the editor), you will be able to see that the colours that we have previously defined are added in the list of available colours.
 
-### Construction d'un profil
-Voyons le schéma des profiles :
+### Creating a profile
+Let's look on the table `ITextProfile`'s schema:
 
 ```ruby
 class ITextProfile < Static::Table
@@ -40,11 +40,11 @@ class ITextProfile < Static::Table
   boolean :shadow
 end
 ```
-Il suffit de modifier le fichier `Database/tables/ITextProfile.csv`. Comme pour la couleur voici un exemple :
+As for the colour, you will only have to modify the file `Database/tables/ITextProfile.csv`. Here is an example:
 
-![Un petit gif](http://biloucorp.com/BCW/Nuki/RME/exProfil.gif)
+![A little gif](http://biloucorp.com/BCW/Nuki/RME/exProfil.gif)
 
-N'hésitez pas à créer le plus de profils possibles, notamment pour les dégats, par exemple!
+Do not hesitate to create as many texts' profile as you want, especially for damages !
 
-## Suppression des couleurs et des profils par défaut
-Si jamais vous auriez supprimé par inadvertance des éléments par défaut, vous pouvez déplacer les tables concernées dans `Database/backups` et relancer le jeu. Les tables seront reconstruites avec les éléments par défaut, et vous pourrez copier/coller les éléments ajoutés depuis le backup.
+## Deleting default colours and profiles
+If by any chance you came up to delete default elements in the two previous tables, you can move the two corresponding files in the directory `Database/backups` and restart the game. The tables will be rebuilt with default values and you will be able to copy/paste the values from the backup.
