@@ -1,122 +1,122 @@
-Le principe des commandes est sans aucun doute une des plus grosses parties de ce document de référence. C'est grâce aux commandes que le maker peut s'affranchir de beaucoup de contraintes de RPG Maker.
+Commands' principle is definitely the biggest part of this wiki. Through these commands the make will be able to overcome RPGMaker's constraints.
 
-## Qu'est ce qu'une commande ?
-Typiquement, une commande n'est rien de plus qu'une action :
-*    Pouvant renvoyer une valeur (par exemple, les coordonnées d'un évènement)
-*    Pouvant effectuer quelque chose (par exemple, effacer une image)
-*    Pouvant effectuer quelque chose et renvoyer quelque chose
+## What is a command ?
+Typically, a command is nothing more than an action which can:
+*    return a value (for instance, an event's coordinates)
+*    do some stuff (for instance, deleting a picture)
+*    do some stuff and return something
 
-### Taxinomie d'une commande
-Une commande est référencée par son nom. Elles sont généralement utilisées dans des appels de scripts mais peuvent être utilisées dans des scripts. Il existe plusieurs manières d'appeler une commande :
-*    `command(:nom_de_la_commande, arg1, arg2, etc.)`
-*    `cmd(:nom_de_la_commande, arg1, arg2, etc.)`
-*    `c(:nom_de_la_commande, arg1, arg2, etc.)`
-*    `Command.nom_de_la_commande(arg1, arg2, etc.)`
-*    `nom_de_la_commande(arg1, arg2, etc.)` : uniquement dans un appel de script.
+### Command's taxonomy
+A command is referenced by its name. It is usually used in scripts' calls but can also be used in scripts. They are several ways to call a command:
+*    `command(:command_name, arg1, arg2, etc.)`
+*    `cmd(:command_name, arg1, arg2, etc.)`
+*    `c(:command_name, arg1, arg2, etc.)`
+*    `Command.command_name(arg1, arg2, etc.)`
+*    `command_name(arg1, arg2, etc.)` : only in script's call
 
-Les premières formes permettent aux commandes d'être accessible depuis n'importe quel script (si elles le permettent).
+The first syntaxes allow commands to be accessible from any scripts (if the last ones permit it).
 
-La dernière n'est utilisable que dans les **appels de scripts** (dans un événement).
-Comme les commandes ont été pensées pour n'être utiles que dans des appels de scripts, dans la documentation, j'aurai l'habitude de n'utiliser que la dernière forme.
+The last one is only usable in **scripts' call** (in an event).
+As the commands have been designed to be used only in scrips' call, this is this last syntax which is used in the documentation.
 
-Maintenant, si vous souhaitez utiliser une commande RME dans l'écriture d'un script, libre à vous de choisir votre syntaxe préférée parmi les quatre premières.
+Now, if you want to use a RME command in one of your scripts, it's up to you to choose the syntax that you prefer above the first four.
 
-### Usage de la documentation
-Toutes les commandes sont référencées dans la documentation ([disponible ici](https://github.com/RMEx/RME/blob/master/doc/__command_list.md) ) et sont organisées par catégories. Chaque commande est décrite formellement.
+### Documentation's usage
+All commands are referenced in the documentation [available here](https://github.com/RMEx/RME/blob/master/doc/__command_list.md) and are organised by categories. Each command is formally described.
 
-#### Arguments d'une commande
-Une commande peut prendre plusieurs arguments (ou aucun). Si une commande ne prend aucun argument, il n'est pas nécessaire d'utiliser `()` en fin de commande.
+#### Command's arguments
+A command can take several arguments (or none). If a command does not take any argument, it is necessary to use `()` at the end of the command.
 
-Par exemple la commande `mouse_x`, qui renvoie la position X de la souris n'en demande aucun, je peux donc tout à fait faire `V[1] = mouse_x` pour attribuer la position X de la souris au moment de l'appel à la variable 1.
+For instance, the command `mouse_x`, which returns the mouse's X position, does not require any arguments, thus we are totally able to do `V[1] = mouse_x` (rather than `V[1] = mouse_x()`) to assign the current mouse's X position to the variable n°1.
 
-L'action d'attribuer une valeur à un argument est souvent nommée "passer x en argument".
-Les arguments ont des types de données différents et ces types sont référencés dans la documentation.
+The fact of assigning a value as an argument is usually call "passing x as an argument".
+Arguments have different data's types and these types are referenced in the documentation.
 
-Voici les types que l'on peut trouver :
+Here are the types that you can see:
 
 Type|Description
 --- | ---
-`:Fixnum` | il s'agit d'un entier soit n'importe quel nombre entier de - l'infini à + l'infi. (1, 10, -7000 par exemple). **Il s'agit du type d'argument le plus fréquent**.
-`:Float` | il s'agit de n'importe quel nombre à virgule
-`:String` | il s'agit d'une chaîne de caractères. Les chaînes de caractères doivent toujours être placées entre guillemets ou entre apostrophes. (Par exemple `"chien"` est valide, mais `'chat'` aussi).
-`:Boolean` | il s'agit de `true` (pour vrai, ou activé) ou `false` (pour faux ou désactivé). Une commande attendant un booléen peut donc prendre un interrupteur (local) à la place de `true` ou `false`
-`:Symbol` | il s'agit d'un mot préfixé de `:`, par exemple `:chien` ou `:chat`. En général, quand une commande attend ce genre de paramètre, la liste des symboles autorisés est spécifiée dans la documentation. Les symboles sont aussi très souvent utilisés pour référencer une touche du clavier ou de la souris.
-`:Tone` | il s'agit d'une teinte, on conseillera d'utiliser la commande `tone(r, v, b, g)` qui génère une teinte pour la passer en argument.
-`:Color` | il s'agit d'une couleur, on conseillera d'utiliser la commande `color(r, v, b, a)` qui génère une couleur pour la passer en argument.
-`:Selector` | il s'agit d'une construction pour sélectionner plusieurs évènements d'un coup, les sélecteurs sont décrit précisément [ici](https://github.com/RMEx/RME/wiki/Selecteurs-d'%C3%A9v%C3%A8nements)
+`:Fixnum` | It represents integers from `- infinite` to `+ infinite` (`1`, `10`, `-7000` for instances). **This is the most common argument's type**.
+`:Float` | It represents any floating numbers.
+`:String` | It represents a sequence of characters. Strings must be surrounded with single quotes (`'`) or double quotes (`"`) (for instances, both `'dog'` and `"cat"` are valid).
+`:Boolean` | It can be `true` (like activated) or `false` (like disabled)). A command which needs a boolean as an argument can therefore take a (local) switch instead of `true` or `false`.
+`:Symbol` | It is a word prefixed with `:`; for instances: `:dog` or `:cat`. Usually, when a command need a Symbol argument, the list of available symbols is specified in the documentation. They are widely used to reference keyboard's or mouse's key.
+`:Tone` | It represents a tone, we advise you to use the command `tone(r, v, b, g)` in order to generate a tone that you will then pass as an argument.
+`:Color` | It represents a colour, we advise you to use the command `color(r, v, b, a)` in order to generate a colour that you then pass as an argument.
+`:Selector` | It is a construction that allows to select several events at once. Selectors are described [here](https://github.com/RMEx/RME/wiki/Selecteurs-d'%C3%A9v%C3%A8nements).
 
 
-#### Arguments facultatifs
-Un argument facultatif est un argument qui possède une **valeur par défaut**.
-Par conséquent, il n'est pas obligatoire de spécifier cet argument, si on ne veut pas le modifier.
+#### Optionnal arguments
+An optionnal argument is an argument which has a **defaut value**.
+Thus, it is not mandatory to specify such argument (if you don't want to modify its value).
 
-Dans la documentation, les arguments facultatifs sont précédés d'un "`*`".
+Inside the documentation, optional arguments are prefixed with an asterisk (`*`).
 
-Par exemple, imaginons cette commande :
-> `une_commande(a, b, c, *d, *e, *f)`
+For instance, let's imagine this command:
+> `a_command(a, b, c, *d, *e, *f)`
 
-`a`, `b` et `c` sont des arguments obligatoires.
-`d`, `e` et `f` sont des arguments facultatifs.
+`a`, `b` and `c` are mandatory arguments.
+`d`, `e` and `f` are optional arguments.
 
-Je peux donc utiliser cette commande de différentes manières :
-*    `une_commande(truc, bidule, chouette)` et les arguments de d, e, f prendront leur valeur par défaut
-*    `une_commande(truc, bidule, chouette, machin)` et les arguments de e, f prendront leur valeur par défaut
-*    `une_commande(truc, bidule, chouette, machin, chose)` et l'argument f prendra sa valeur par défaut
-*    `une_commande(truc, bidule, chouette, machin, chose, bilou)` et aucune valeur par défaut ne sera utilisée.
+So, we can use this command in different ways:
+*    `a_command(thingy, whatsit, whatever)` and arguments `d`, `e` and `f` will take their default values.
+*    `a_command(thingy, whatsit, whatever, gizmo)` and arguments `e` and `f` will take their default values.
+*    `a_command(thingy, whatsit, whatever, gizmo, oojamaflip)` and argument `f` will take its default value.
+*    `a_command(thingy, whatsit, whatever, gizmo, oojamaflip, thingamajig)` and no default value will be used.
 
-Il est strictement impossible de jouir de la valeur par défaut de "e" si on veut spécifier la valeur de "f".
-Cependant pas de panique, la documentation spécifie chaque fois la valeur par défaut que prennent ces arguments facultatifs.
+It is strictly forbidden to use the default value of `e`, if we want to specify the value of `f`.
+However, don't panic ! The documentation will alaways specify the default value for each of these optional arguments.
 
-#### Exemple de lecture de la documentation pour une commande
-Prenons la commande `picture_show` comme exemple (parce qu'elle est longue, et utilise plusieurs types d'arguments !)
+#### How to read a documented command
+Let's take the command `picture_show` as an example (because she is quite lengthy and use several types of arguments !).
 
 > ##### picture_show(id, name, *x, *y, *origin, *zoom_x, *zoom_y, *opacity, *blend_type)
 
-> > Affiche une image à l'écran
+> > Display a picture on screen
 
 
-> > Nom|Type|Description
+> > Name|Type|Description
 --- | --- | ---
-`id`|`Fixnum`|ID de l'image
-`name`|`String`|Nom de l'image (sans l'extension)
-`*x`|`Fixnum`|Position en X de l'image (par défaut 0)
-`*y`|`Fixnum`|Position en X de l'image (par défaut 0)
-`*origin`|`Fixnum`|Origine de l'image, 0 = Haut gauche, 1 = centré, [x,y] = orienté autours de X,Y, par défaut, zéro
-`*zoom_x`|`Fixnum`|Zoom sur la largeur de l'image par défaut 100 (pour 100%)
-`*zoom_y`|`Fixnum`|Zoom sur la hauteur de l'image par défaut 100 (pour 100%)
-`*opacity`|`Fixnum`|Opacité de l'image, par défaut 255 (de 0 à 255)
-`*blend_type`|`Fixnum`|Mode de fusion, par défaut 0, 0=Normal, 1=Addition, 2=Soustraction
+`id`|`Fixnum`|Picture's ID
+`name`|`String`|Picture's name (without extension)
+`*x`|`Fixnum`|Picture's X position (by default: 0)
+`*y`|`Fixnum`|Picture's Y position (by default: 0)
+`*origin`|`Fixnum`|Picture's origin (0=Top left hand corner, 1=centered, [x, y]=oriented around the point (x, y)) (by default: 0)
+`*zoom_x`|`Fixnum`|Zoom on picture's width (by default: 100; for 100%)
+`*zoom_y`|`Fixnum`|Zoom on picture's height (by default: 100; for 100%)
+`*opacity`|`Fixnum`|Picture's opacity (by default: 255) (it goes from 0 up to 255)
+`*blend_type`|`Fixnum`|Blending mode (0=Normal, 1=Addition, 2=Substraction) (by default: 0)
 
-On voit que ses arguments minimes sont `id` et `name`. Donc pour afficher l'image "lol.png", en tant qu'image 1, il me suffit de faire : `picture_show(1, "lol")`.
+We can see that the mandatory arguments are `id` and `name`. So, in order to display the picture "lol.png" as picture n°1; we will do: `picture_show(1, "lol")`.
 
-Maintenant voyons plusieurs cas de figure :
+Now, let's see several cases:
 *    `picture_show(1, "lol", 10, 20)`
-Affichera l'image 1, le fichier "lol", à 10 pixels de la gauche et 20 pixels du haut
+Displays the picture n°1, with the file named "lol", 10 pixels from the left edge and 20 pixels from the top edge of the screen.
 *    `picture_show(1, "lol", 10, 20, 1)`
-La même chose, sauf que l'image sera positionnée par rapport à son centre (origine : 1 = centré)
+Quite the same thing as above, excepting the fact that the picture will be placed relatively to its center (`origin` = 1).
 *    `picture_show(1, "lol", 10, 20, [10, 10])`
-Cette fois ci, l'origine de l'image ne sera ni le point Haut/gauche, ni le centre, mais précisément le point de coordonnées [10, 10].
-Si la taille de l'image fait 30*40 px, il est possible de prendre comme origine le point Bas/gauche : [0,40], le point Haut/droite : [30,0], ou typiquement... n'importe quel point. Très pratique !
+Here, the picture's origin won't be neither the top left hand corner nor the center, but the given point whose coordinates are [10, 10].
+If the picture's length is about 30*40px, it is possible to take the bottom left hand corner as the origin: [0, 40]; or the top right hand corner: [30, 0]; or typically any point. Really convenient !
 *    `picture_show(1, "lol", 10, 20, 0, 100, 84, 220, 1)`
-Cette fois on utilise tous les paramètres : l'origine de l'image sera son point Haut Gauche (0), elle fera toute sa largeur (zoom_x = 100) mais seulement 84% de sa hauteur (zoom_y = 84), elle aura une opacité de 220 (donc sera légèrement transparente) et son mode de fusion sera l'addition (blend_type = 1).
+There all the parameters are used: picture's origin will be its top left hand corner, it will be displayed with all its width (`zoom_x` = 100) but only 84% of its height (`zoom_y` = 84), its opacity will be 220 (a bit transparent) and its blending mode will be the addition (`blend_type` = 1).
 
-#### Arguments particuliers
-En général, l'annotation de type d'un argument donne une information limitée. C'est très visible dans le cas des arguments `:Fixnum`. Donc voici une spécification sur certains arguments entiers :
-*    Lorsqu'une `opacity` est attendue, la valeur doit être comprise en 0 (transparent) et 255 (totalement opaque).
-*    Lorsqu'un `blend(_mode/type)` est attendu, la valeur peut être 0 (normal), 1(addition) ou 2(soustraction).
-*    Lorsqu'un `zoom` est attendu, la valeur doit être comprise entre 0 et 100.
-*    Lorsqu'une `speed` est attendu, le nombre au négatif correspondra au sens opposé (par exemple pour une rotation dans le sens des aiguilles d'une montre la vitesse sera positive et pour tourner dans l'autre sens, la vitesse sera négative).
+#### Particular arguments
+Usually, the argument's type's annotation gives limited informations. That is clearly visible with the case of `:Fixnum` arguments; because the range of valid values is not the same, depending on cases:
+*    When an `opacity` is expected, the value has to be contained between 0 (transparent) and 255 (totally opaque).
+*    When a `blend_(mode/type` is expected, they are 3 values available: 0 (normal), 1 (addition) and 2(substraction).
+*    When a `zoom` is expected, the value has to be contained between 0 and 100 (that's a percentage).
+*    When a `speed` is expected, negative numbers correspond to the opposite direction (for instance, in order to have a rotation in the clockwise direction, the speed has to be positive; if the speed is negative, the rotation will be made in the counter-clockwise direction).
 
-### Commande renvoyant des valeurs
-Il existe un certains nombre de commandes qui renvoient des valeurs (par exemple, `mouse_x` et `mouse_y`), ces commandes peuvent être liées à une variable (ou une variable locale, ou aux labels), de même qu'elles peuvent tout de suite construire des expressions.
+### Commands returning values
+It exists a certain amount of commands which return values (for instance: `mouse_x` and `mouse_y`), these commands can be directly assigned to a variable (or a local variable, or tags), you can also use them to build expressions.
 
-Par exemple : `V[1] = mouse_x`. Ou encore `Si script : mouse_x > 3`.
+For instances: `V[1] = mouse_x`, or `If script : mouse_x > 3`.
 
-Les commandes qui renvoient des booléens (true ou false) peuvent directement être utilisées dans une expression ou être liées à des interrupteurs (ou interrupteurs locaux), par exemple `S[1] = pixel_in_picture?(1, mouse_x, mouse_y)` ou encore `Si script : pixel_in_picture?(1, mouse_x, mouse_y)`.
+Commands which return booleans (`true` or `false`) can be directly used in an expression ou can be assigned to switches (or local switches), for instance: `S[1] = pixel_in_picture?(1, mouse_x, mouse_y)` or `If script : pixel_in_picture?(1, mouse_x, mouse_y)`.
 
-#### Commandes renvoyant des tableaux
-Il existe certaines commandes qui renvoient des tableaux. Ces commandes sont un peu particulières à manipuler. Par exemple, la commande `actor_armors(acteur_id)`, renverra un tableau de toutes les indexes des armures équipées par un héros. On peut connaître la taille d'un tableau au moyen de la commande standard `length(tableau)` et accéder à une cellule particulière au moyen de la commande standard `get(tableau, index_de_la_cellule)`.
+#### Commands returning arrays
+Certain commands return arrays. These commands are a bit particular to handle. For instance: the command `actor_armors(acteur_id)`, will return an array containing all the hero's equipped armours' indexes. You are always able to know the length (or size) of an array thanks to the standard command: `length(array)` and retrieves what is contained in a specific cell of the array thanks to the standard command: `get(tableau, cell_index)`.
 
 ## Conclusion
-Les commandes constituent la brique centrale de RME, elles permettent des actions très complexes en Event Making classique.
-Pour en voir certains usages, je vous invite à vous rendre sur la page [Biloucorp](http://www.biloucorp.com) qui en présente quelques usages au travers de tutoriels ludiques :) (Ces tutoriels ont étés rédigés pour l'Event Extender mais sont à priori compatible avec RME).
+Commands are RME's core, they allow to do complex actions that would be hard to do in common Event-Making.
+Some uses are visible (in french) on the [Biloucorp's page](http://www.biloucorp.com) through ludic tutorials :) (these tutorials are formerly written for the Event Extender but they are compatible with RME).
