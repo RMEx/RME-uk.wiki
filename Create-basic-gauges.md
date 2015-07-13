@@ -6,9 +6,14 @@ In classical *Event Making*, this kind of thing is usually tremendously long bec
 
 ### Pictures used
 We will use two pictures to represent a gauge:
-![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeA.png) and ![jauge_bg](http://www.biloucorp.com/BCW/Nuki/RME/jaugeB.png)
+
+![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeA.png)
+
+and ![jauge_bg](http://www.biloucorp.com/BCW/Nuki/RME/jaugeB.png)
+
 The first one represents the gauge's content (it will shrink depending on health points). The second one represents the gauge's background (it will always keep the same width).
 Once overlayed, these pictures will result in something like that:
+
 ![jauge_content](http://www.biloucorp.com/BCW/Nuki/RME/jaugeFull.png)
 
 ### A parallel process
@@ -36,6 +41,7 @@ Let's resume what our event looks like for the moment:
 ![Event code](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeA.png)
 
 Or if you want to add "more" events' commands and not using a temporary variable to store the percentage:
+
 ![Event code](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeB.png)
 
 Here is the result:
@@ -66,7 +72,7 @@ Firstly, the gauge's content is black and white in order for the tone to be appl
 A tone, as defined in RGSS, is parameterised by a red, green, blue and grey (grey is optionnal and has a default value, we won't use gray here). Each tones' value can go from `-255` to `255` (excepting for the gray value which can only go from `0` to `255`). Typically, a picture on which we apply the tone: `tone(0, 0, 0)` (gray equals 0 by default), won't change.
 
 ### General principle
-In order to specify the good colour for our tone, we need that the green value equals the health points' percentage, and that the red value equals its maximum (here, `255`) minus the health points' percentage. However, as told previously, tones won't go from `0` to `100` (like zooms) but from `0 to `255` (we won't have to use negative integers here). So we have to apply a cross multiplacation to get the green and red value. RME provides the command `apply_percent(percentage, max)`, which converts a percentage into a value compared to a maximum.
+In order to specify the good colour for our tone, we need that the green value equals the health points' percentage, and that the red value equals its maximum (here, `255`) minus the health points' percentage. However, as told previously, tones won't go from `0` to `100` (like zooms) but from `0` to `255` (we won't have to use negative integers here). So we have to apply a cross multiplacation to get the green and red value. RME provides the command `apply_percent(percentage, max)`, which converts a percentage into a value compared to a maximum.
 Therefore, green value equals `apply_percent(pourcentage, 255)` and the red value equals `255 - apply_percent(pourcentage, 255)`. If the hero is at full life, green will equal `255` and red `255-255`, so `0`. If the hero is dead, green will equal `0` and red `255`.
 Required computations are:
 ```ruby
@@ -77,7 +83,9 @@ picture_zoom_x(2, pourcent) # Zoom modification
 picture_tone(2, tone(valeur_rouge, valeur_vert, 0)) # Tone's modification !
 ```
 Which gives:
+
 ![Code évènementiel](http://www.biloucorp.com/BCW/Nuki/RME/codeJaugeC.png)
+
 and here is what it looks like:
 
 ![Rendu](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge2.gif)
@@ -87,4 +95,5 @@ This tutorial covers certain notions of argumens' passing and proves the inherit
 With a bit of originality and using what RME provides for pictures' processing, you are able to make dynamical things. Something like... this, for instance:
 
 ![Render](http://www.biloucorp.com/BCW/Nuki/RME/renderJauge34.gif)
+
 (It is supposed to shake !!! but the gif does not render it really well :D)
