@@ -7,7 +7,7 @@ Triggering's conditions have to be unique for each event's page and being impera
 For instance: `trigger{V[10] > 7}` is a trigger that will be executed once the variable n°10 is strictly above 7.
 
 #### Combinations of several conditions
-As we can define only one customized trigger per page, it is obviously possible to combine expressions thanks to logical operators (mentionned [here](https://github.com/RMEx/RME/wiki/Switches-and-variables)).
+As we can define only one customized trigger per page, it is obviously possible to combine expressions thanks to logical operators (mentionned [here](Switches-and-variables)).
 
 #### Relation with initial triggering conditions
 If there is already a initial triggering condition (defined in RPGMaker), both will be combine and linked with an `and`.
