@@ -1,32 +1,32 @@
-La commande normale de l'EventMaking pour saisir un nom est, non seulement pas ergonomique mais aussi pas personnalisable du tout. L'objectif de ce petit didacticiel est de présenter une manière simple de construire un système de saisie de nom personnalisé, en utilisant les textfields.
+The casual Event-Making's command to enter a name is, not quite handy, but also not customizable at all. The purpose of this little tutorial is to show a simple way of building a customized typing system, using text fields.
 
-## Avant de commencer
-Pour bien comprendre le fonctionnement des champs de textes, je vous invite à lire la documentation des commandes disponible ici : [Documentation des textfields](https://github.com/RMEx/RME/blob/master/doc/command_textfield.md)
+## Before starting
+In order to completely understand how text fields work, we are inviting you to read the documentation of available commands here: [Text fields' documentation](https://github.com/RMEx/RME/blob/master/doc/command_textfield.md)
 
-## Fonctionnement général
-Premièrement, on admet qu'un personnage nous demande notre nom.
-*   On affiche un message d'introduction
-*   On récupère le nom du héros 1
-*   On affiche la zone de texte
-*   On l'active
-*   On boucle
-    *  Si la touche enter est pressée on sort de la boucle
-*   **Une fois en dehors de la boucle**:
-*   On récupère le contenu de la zone de texte
-*   On supprime la zone
-*   On attribue comme nom de héros le nom récupéré
-*   FIN !
+## Global behaviour
+Firstly, we suppose that a character is asking our name.
+*   We display an introduction's message
+*   We retrieve the name of the hero n°1
+*   We display the text field
+*   We activate it
+*   We loop:
+		* until the key `enter` has been pressed
+*   **Once outside the loop**
+*   We retrieve the text field's content
+*   We delete the text field
+*   We assign the retrieved name as the new hero's name
+*   END !
 
-### Proposition de code
+### Code's suggestion
 
-![Image pompompidou](http://www.biloucorp.com/BCW/Nuki/RME/name.png)
+![Pompompidou picture](http://www.biloucorp.com/BCW/Nuki/RME/name.png)
 
-#### Explication
-Le code ne demande pas beaucoup de détails, le premier appel de script fait un peu d’arithmétique pour positionner correctement la fenêtre de saisie.
+#### Explanations
+The code does not need any further details, the first script's call use a little bit of arithmetic to correctly place the text field on the screen.
 
-## Rendu visuel
-Voici un petit exemple :)
+## Visual render
+Here is a little example :)
 
-![Image pompompidou](http://www.biloucorp.com/BCW/Nuki/RME/name.gif)
+![Pompompidou picture](http://www.biloucorp.com/BCW/Nuki/RME/name.gif)
 
-VOILA :dancer:
+ET VOILA :dance:
