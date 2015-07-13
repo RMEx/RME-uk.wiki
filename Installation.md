@@ -25,7 +25,9 @@ But don't do that, really ! The following method only takes a few seconds.
 Trying RMEBuilder, it's adopting it !
 
 **1)** [Download, install and launch](http://rmex.github.io/RMEBuilder/)
+
 **2)** Type in the `target` command to check or modify your target project's path
+
 **3)** Type in the `add RME` command
 > Close your project if it is open in RPGMaker.
 
