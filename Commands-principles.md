@@ -22,7 +22,7 @@ As the commands have been designed to be used only in scrips' call, this is this
 Now, if you want to use a RME command in one of your scripts, it's up to you to choose the syntax that you prefer above the first four.
 
 ### Documentation's usage
-All commands are referenced in the documentation [available here](https://github.com/RMEx/RME/blob/master/doc/__command_list.md) and are organised by categories. Each command is formally described.
+All commands are referenced in the documentation [available here](https://github.com/RMEx/RME/blob/master/doc/Command.md) and are organised by categories. Each command is formally described.
 
 #### Command's arguments
 A command can take several arguments (or none). If a command does not take any argument, it is necessary to use `()` at the end of the command.
