@@ -16,13 +16,13 @@
 
 *  [Switches and variables](Switches-and-variables)
 *  [Local switches and local variables](Local-switches-and-local-variables)
-*  [Tags and local tags](Labels-et-labels-locaux)
+*  [Tags and local tags](Tags-and-local-tags)
 *  [Displaying informations in messages](Displaying-informations-in-messages)
 
 **Commands**
 
 *  [Commands principles](Commands-principles)
-*  [Commands feedback (return value)](Commands-feedback)
+*  [Commands feedback (return value)](Commands'-return-values)
 *  [RME commands list](http://rmex.github.io/RMEDoc)
 *  [Comparison between RMEx and EventExtender4](https://github.com/RMEx/RME/blob/master/ee4_report.tsv)
 
@@ -31,7 +31,7 @@
 *  [Maps related events](Maps-related-events)
 *  [Custom triggers](Custom-triggers)
 *  [Triggers in battle](Triggers-in-battle)
-*  [Events selectors](Sélecteurs-d'évènements)
+*  [Events selectors](Events-selectors)
 *  [Micro events](Micro-events)
 
 **Advanced tools**
