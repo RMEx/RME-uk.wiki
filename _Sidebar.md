@@ -22,7 +22,7 @@
 **Commands**
 
 *  [Commands principles](Commands-principles)
-*  [Commands feedback (return value)](Commands'-return-values)
+	 *  [Commands' returned values](Commands'-return-values)
 *  [RME commands list](http://rmex.github.io/RMEDoc)
 *  [Comparison between RMEx and EventExtender4](https://github.com/RMEx/RME/blob/master/ee4_report.tsv)
 
