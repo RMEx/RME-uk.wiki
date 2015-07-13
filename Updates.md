@@ -8,5 +8,7 @@ As of the [installation](installation), updates are really easy to do with [RMEB
 > At RMEBuilder's launch, the terminal will warn you if any updates is available.
 
 **2)** Type in the `target` command to check or modify your target project's path
+
 **3)** Type in the `update RME` command
+
 **4)** Type in the `build` command
