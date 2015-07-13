@@ -1,35 +1,33 @@
-Ce tutoriel m'a été +- demandé par Ibiky avec l'Event-Extender 4. Voici une suggestion avec RME, l'énoncé a tout de même été simplifié.
+## Presentation
+The main idea behind this is that on a map, we can have turrets and NPC (Non Playable Characters). Turrets can aim to both NPCs and the hero et if these last ones are to close from the turret, they can be shot. Let's suppose that the perimeter equals 2 tiles. The main problem is that both turrets and NPCs are dynamically invoked and we can't know how many turrets and NPCs are on the map.
 
-## Présentation
-L'idée générale est que sur une carte, on peut avoir des tourelles, et des PNJ. Les tourelles visent les PNJ et le héros si ces derniers sont dans un périmètre de visibilité des tourelles. On part du principe que ce périmètre vaut 2 cases. La problématique générale est que les tourelles et les PNJ sont invoqués dynamiquement et que l'on ne peut pas savoir combien de tourelles ou de PNJ seront présents sur la carte.
+The event n°1 will be called `allied` and the event n°2 will be call `tower`.
 
-L'évènement 1 sera nommé `allied` et l'évènement 2 sera nommé `tower`.
+## Global structure
+Turrets and NPCs events will simply be clones of two events stored iin another map. In this other map, the event n°1 will be the default NPC, whose only behaviour will be to walk in randoom directions (or following the hero :)), and the event n°2 will be the turret. We will see its code later.
 
-## Structure générale
-Les évènements tourelles et Pnj seront en fait des clones de deux évènements stockés sur une autre carte. Sur cette autre carte, mon évènement 1 sera un PNJ par défaut, dont le simple comportement sera de marcher dans des directions aléatoire (ou en suivant le héros :) ), et l'évènement 2 sera une tourelle. Nous nous occuperons de son code plus tard.
-
-### Invocation des évènements
-Une fois arrivé sur la carte, il faut invoquer les évènements. On va invoquer, par exemple 4 ou 5 alliés et 2 tourelles. Pour ce faire, on fait un évènement automatique (car on ne peut pas invoquer d'évènement dans un processus parallèle qui boucle) et on crée les commandes suivantes :
+### Events invocation
+Once on the map, we have to invoke events. We will invoke, for instance, 4 or 5 allies and 2 turrets. In order to do that, we will create an automatic event (because we can't invoke events in an event in parallel process which loops) and we create the following commands:
 
 ```ruby
-Appeler Script : invoke_event(33, 1, fresh_event_id, 1, 1)
-                 invoke_event(33, 1, fresh_event_id, 1, 2)
-                 invoke_event(33, 1, fresh_event_id, 1, 3)
-                 invoke_event(33, 1, fresh_event_id, 1, 4)
-                 invoke_event(33, 1, fresh_event_id, 1, 5)
-                 invoke_event(33, 1, fresh_event_id, 1, 6)
+Call Script : invoke_event(33, 1, fresh_event_id, 1, 1)
+              invoke_event(33, 1, fresh_event_id, 1, 2)
+              invoke_event(33, 1, fresh_event_id, 1, 3)
+              invoke_event(33, 1, fresh_event_id, 1, 4)
+              invoke_event(33, 1, fresh_event_id, 1, 5)
+              invoke_event(33, 1, fresh_event_id, 1, 6)
 
-                 invoke_event(33, 2, fresh_event_id, 5, 6)
-                 invoke_event(33, 2, fresh_event_id, 11, 4)
+              invoke_event(33, 2, fresh_event_id, 5, 6)
+              invoke_event(33, 2, fresh_event_id, 11, 4)
 
-Effacer l'évènement
+Delete the event
 ```
 
-La commande `fresh_event_id` garantit qu'aucun évènement n'ait le même ID. On place les 6 alliés et les deux tourelles. Et la map sur laquelle se trouvent mes deux évènements est la map `33`.
+`fresh_event_id` command guarantees that no other event has the same ID. We place the 6 allies and the 2 turrets. The map where is located my two events is the map n°`33`.
 
-### Comportement des tourelles
-Maintenant nous allons pouvoir programmer le comportement de nos tourelles. Pour cela je me rends sur la map 33 et j'édite le code des évènements de la tourelle. D'abord je le mets en processus parallèle.
-Premièrement, il faut trouver un évènement attaquable. Pour ça on se sert du sélecteur `once_event` ([référencé ici](Sélecteurs-d'évènements#selecteurs-pour-un-seul-%C3%A9v%C3%A8nement)) :
+### Turrets behaviour
+Now, we will design the behaviour of our turrets. To do so, we head to the map n°33 and we edit the code of the event corresponding to turrets (Event n°2). First of all, we put them in parallel process.
+Then we will consider the "attacking part" of turrets. Firstly, we need to find an event that the turret can attack. In order to do that, we use the selector `once_event` ([described here](Sélecteurs-d'évènements#selecteurs-pour-un-seul-%C3%A9v%C3%A8nement)):
 
 ```ruby
 SV[1] =
@@ -38,11 +36,11 @@ SV[1] =
      (event_name(id) == "allied" or id == 0)
   }
 ```
-A ce sélecteur, on lui demande typiquement de trouver un évènement à une distance inférieure ou égale à 2 cases (`me`référence "cet évènement, l'évènement courant), et dont le nom est soit "allied" soit son ID est 0 (pour le cas du héros).
-Ce qui nous donne comme code évènement :
+We ask this selector to find an event where the distance between it and the turret is less than 2 tiles (`me` refers to the current event, so the turret in that case), and whose name is "allied" or it's ID equals 0 (hero's case).
+Giving us the following event code:
 
 ![ma](http://www.biloucorp.com/BCW/Nuki/RME/MA.png)
 
-Et voila, c'est tout ! A chaque fois qu'un évènement est dans le périmètre de la tour et qu'il s'agit d'un allié ou du héros, un message sera affiché de la console :
+And... that's... all ! Each time an event ("allied" or hero) come in the turret's perimeter, a message will be displayed in the console:
 
 ![ma](http://www.biloucorp.com/BCW/Nuki/RME/MA2.gif)
