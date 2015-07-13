@@ -1,53 +1,52 @@
-Il arrive parfois que l'on désire appliquer une action sur certains évènements en particulier mais à la volée.
-Par exemple j'aimerais que si je clique sur l'évènement 1 ou l'évènement 2, il saute sur place.
+Sometimes, it happens that we want to apply an action on specific events at run.
+For instance, we would like the events n°1 and n°2 to jump when we click on them.
 
-Il est évidemment possible de le réaliser avec des conditions, cependant, toutes les commandes qui effectuent une action sur un évènement peuvent, plutôt que prendre leur ID (et donc n'être appliqué que sur un seul évènement), prendre une construction un peu particulière qui est un **sélecteur**.
+It is obviously possible to do such a thing with conditions; however, all commands that are doing actions on an event can, instead of taking their ID (and thus being applied on only one event), take a particular construction which is called a **selector**.
 
-Prenons par exemple la commande :
+Let's take this command, for instance:
 >  **[mouse_click_event?(events)](https://github.com/RMEx/RME/blob/master/doc/command_event.md#mouse_click_eventevents)**
 
-   > Renvoie true si la souris clique un évènement du sélecteur passé en argument
+   > Returns true if the mouse click one of the events of the given selector.
 
-   > Nom|Type|Description
+   > Name|Type|Description
      --- | --- | ---
-    `events`|`Selectors`|Selecteur d'évènements
+    `events`|`Selectors`|Events' selector
 
-Cette commande renvoie `true` si au moment de son appel, la souris clique sur un évènement passé en argument. Donc cette expression est tout à fait valide : `mouse_click_event?(1)` et renverra `true` si la souris clique sur l'évènement 1. (`false` sinon).
+This command returns `true` if the mouse has clicked on the event given as argument, right when the command is called. This expression is totally valid: `mouse_click_event?(1)` and will return `true` if a mouse's click has occured on the event n°1 (`false` otherwise).
 
-Admettons maintenant que je veuilles effectuer la même action, donc savoir, si je clique sur l'évènement 1, 2 et 3? Vous me direz que ça facile et qu'il suffit que je me serve d'un `OR` (oui, cette commande renvoie bien une valeur booléenne, soit `true` ou `false`), cependant, reconnaissez que ce n'est pas très efficace? Pour ce faire, il est possible de passer à l'argument `events`, qui attend un sélecteur, bien plus qu'un simple entier. (Oui l'entier est le sélecteur le plus primitif).
+Now, let's suppose that we want to perform the same action (so, knowing if we have clickedà on event n°1, n°2 or n°3 ? You will probably say that this is an easy thing and that we could do something like that: `If Script : mouse_click_event?(1) OR mouse_click_event?(2) OR mouse_click_event?(3)` but this is not quite handy. In order to specify all the events on which we want to apply a peculiar action, we can pass more than an integer as the `events` argument (Yes, the integer is the most primitive selector).
 
-### Composer un sélecteur simple
-Au delà du simple entier pour référencer un évènement, nous avons le sélecteur "Produit". Qui permet de sélectionner une liste d'évènements: `events(id1, id2, etc.)`. On peut lui donner une infinité d'ID d'évènements et il ne prendra que ceux existant. Dès lors, pour reprendre l'exemple précédent, soit effectuer la même action pour les évènements 1, 2 et 3, et ajoutons le héros (qui est toujours référencé par l'ID 0), nous pourrions nous servir de ce sélecteur : `events(1,2,3,0)`, ce qui donnerait : `mouse_click_event?(events(1,2,3,0))`.
+### Composing a simple selector
+Beyong the use of an integer to reference an event, we have the `Product` selector. With it, we can select a list of events: `events(id1, id2, etc.)`. We can give it an infinite list of events and it will only take the ones which are truely existing. From that moment on, if we want to know if the event n°1, n°2 or n°3 and also the hero (event n°0) has been clicked on, we could use this selector: `events(1, 2, 3, 0)`; which will result in the end in this: `mouse_click_event?(events(1, 2, 3, 0))`.
 
-### Générer un sélecteur
-Le sélecteur simple oblige de connaitre tous les ID's. Il est possible d'utiliser de générer un sélecteur de cette manière : `events{|id| générateur}`. Par exemple, pour générer un sélecteurs possédant tous les évènements dont l'ID est superieur à 10 : `events{|id| id > 10}`. Il est possible de lier la condition du générateur avec les opérateurs logiques par exemple `events{|id| id > 15 and id < 100}` fournira le sélecteur des évènements dont l'id est strictement superieur à 15 et strictement inférieur à 100.
+### Generating a selector
+The simple selector forces you to clearly specify all the IDs on which you want to perform an action. But is also possible to generate selector, just like that: `events{|id| generator}`. For instance, in order to generate a selector containing all the events whose ID is above ten: `events{|id| id > 10}`. It is also possible to bind the generator's condition with logical operators; for instance: `events{|id| id > 15 and id < 100}` will provide an events' selector whose events'ID is greater than 15 and less than 100.
 
-#### Utilisation des commandes RME
-Il est évident, comme un générateur connait l'ID d'un évènement de faire preuve de plus d'originalité en utilisant directement, dans le générateur, des commandes RME. Par exemple : `events{|id| event_x(id) > 14 and event_y(id) > player_y}`, qui produira le sélecteur des évènements dont la position en X est superieur à 14 et qui se trouvent en dessous du héros.
+#### RME commands' use
+Obviously, you can use RME commands inside a selector's generator. For instance: `events{|id| event_x(id) > 14 and event_y(id) > player_y}`, will generate a selector of events whose X position is greater than 14 and which are located under the hero.
 
-#### Combinaisons d'un sélecteur simple et d'un générateur
-Il est possible de sélectionner et de générer, par exemple : `events(1,2,3){|id| event_x(id) > 15}`, qui produira un sélecteur contenant les évènement 1, 2 et 3 mais aussi tous les évènements dont la coordonnées X est superieur à 15.
+#### Combination of a simple selector and a generator
+It is possible to both select and combine, for instance: `events(1,2,3){|id| event_x(id) > 15}`, will produce a selector containing the events n°1, n°2 and n°3 but also every events whose X coordinate is greater than 15.
 
-### Sélecteur universel
-Il est aussi possible, très simplement, de créer un sélecteur qui comprend l'intégralité des évènements et du héros. Une manière d'écrire ce sélecteur serait : `events{|id| id >= 0}` par exemple, pour dire "prend tous les évènements dont l'ID est positif". Cependant, il existe un sélecteur plus simple : `all_events` ou (en fonction de votre préférence) `events(:all_events)`. J'ai une petite préférence pour la première version.
+### Universal selector
+It is also possible to create easily a selector which contains all the events and the hero. One way of doing such a thing woukd be: `events{|id| id >= 0} in order to take all events whose ID is greater than or equal to 0. However, there is an handier selector: `all_events` or `events(:all_events)`. We better use the first one.
 
-### Selecteurs pour un seul évènement
-Il existe deux sélecteurs qui renvoient un seul évènement trouvé dans la liste des évènements. Il s'agit de
-`once_events{|id| generateur}` qui renverra le premier ID d'évènement correspondant au générateur et `once_random_event{|id| generateur}` qui renverra un ID aléatoire d'un évènement correspondant au générateur. Pour les deux commandes, si aucun évènement ne correspond au sélecteur, elles renvoient `nil`.
+### Selectors for a single event
+There are two selectors which return only one event found in the events' list: `once_events{|id| generator}` which will return the ID of the first corresponding event; and `once_random_event{|id| generatorr}` which will return an event's ID randomly taken from the events corresponding tothe generator. For those two commands, if no event fits the selector, they will return `nil`.
 
-###Exclure des évènements
-Parfois, les générateurs prennent un peu trop d'évènements à notre goût et nous aimerions pouvoir en retirer quelques un. Pour ça on peut se servir de `not`. Par exemple, `all_events.not(0)` renverra un sélecteur comprenant tous les évènements **sauf** le héros. Comme pour le sélecteur simple, on peut passer à `not` une infinité d'identifiant. Par exemple : `events{|id| id%2 == 0}.not(2, 4, 16, 38)` est un sélecteur qui sélectionnera tous les évènements dont les ID's sont paires sauf les évènements 2, 4, 16 et 38.
-La fonction `not` peut aussi exclure avec un générateur d'exclusion. Par exemple `all_events.not{|id| event_x(id) < player_x}` est un sélecteur qui prendra tous les évènements sauf ceux situés à la gauche du héros.
-Et comme pour les générateurs simple, il est possible de combiner l'énumération et le générateur. Par exemple : `all_events.not(0){|id| id > 13}`. (Je ne pense pas que je doive vous expliquer ce dernier sélecteur ! Si oui, je vous invite à relire toute cette page).
+### Excluding events
+Sometimes, generators take too much events and we would like to exclude some of them. In order to do that, we can use the `not` keyword. For instance: `all_events.not(0)` will return a selector containing all events **excepting** the hero's one. Just as simple selectors, we can pass an infinity of identifiers to `not`. For instance: `events{|id| id%2 == 0}.not(2, 4, 16, 38)` is a selector which will take all event whose ID is an even number excepting `2`, `4`, `16` and `38`.
+The `not` method can also exclude with an exclusions' generator. For instance: `all_events.not{|id| event_x(id) < player_x}` is a selector which will take all the events, excepting the one which are located at hero's left.
+And as for simple generators, it is also possible to combine an event's list with a generator. For instance: `all_events.not(0){|id| id > 13}`. (If you still don't understand this one, you better read once more this page !)
 
-> Ne fonctionnent pas sur les sélecteurs uniques !
+> This command does not work on single selectors !
 
-### Astuce pratique
-En général, il arrive que les sélecteurs deviennent gros, je n'hésite donc pas à les stocker dans des variables. Par exemple :
+### Convenient trick
+Usually, it happens that selectors become "huge" (because we want to filter events), don't hesitate to store them in variables. For instance:
 ```ruby
-# Un sélecteur pour tous les évènements se trouvant
-# sur le même axe vertical que le héros et dont
-# l'identifiant est impair
+# A selector containing all events which are
+# located on the same vertical axes as the hero
+# and whose identifier is an odd number
 V[1] = events{ |id|
    (event_y(id) == player_y) and (id%2 != 0)
 }.not(0)
