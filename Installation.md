@@ -24,7 +24,7 @@ But don't do that, really ! The following method only takes a few seconds.
 
 Trying RMEBuilder, it's adopting it !
 
-**1)** [Download, install and launch](http://rmex.github.io/RMEBuilder/)
+**1)** [Download, install and launch](http://rmex.github.io/RMEBuilder/uk.html)
 
 **2)** Type in the `target` command to check or modify your target project's path
 
