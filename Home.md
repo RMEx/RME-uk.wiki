@@ -17,13 +17,13 @@ The big problem was that the name "Event Extender" was no longer relevant in fro
 
 ### Development team
 Contrarywise of the Event Extender, RME is the product of cooperation:
-- **Grim**: Event Extender's founder and subsidiary developer
-- **Nuki**: Project manager and main developer
-- **Joke**: Bilou-mastering and main developer
-- **Raho**: SDK's writer and subsidiary developer
-- **Mspawn**: Subsidiary developer
-- **Hiino**: Debugger and subsidiary developer (GUI)
-- **Zangther**: Punctual developer (and potential developer of RMEPackage)
+- [**Grim**](https://github.com/grrim): Event Extender's founder and subsidiary developer
+- [**Nuki**](https://github.com/xvw): Project manager and main developer
+- [**Joke**](https://github.com/Jauke): Bilou-mastering and main developer
+- [**Raho**](https://github.com/hyperaho): SDK's writer and subsidiary developer
+- [**Mspawn**](https://github.com/mspawn): Subsidiary developer
+- [**Hiino**](https://github.com/HiinoFW): Debugger and subsidiary developer (GUI)
+- [**Zangther**](https://github.com/BastienDuplessier): Punctual developer (and potential developer of RMEPackage)
 - **Zeus81**: Priceless help provider
 - **Ulis**: Spelling mistakes checker
 
