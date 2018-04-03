@@ -1,11 +1,11 @@
-#RPG Maker Extender
+# RPG Maker Extender
 
 * [Home](Home)
 * [Contribute to the project](Contribute-to-the-project)
 
-##[Documentation](http://rmex.github.io/RMEDoc/)
+## [Documentation](http://rmex.github.io/RMEDoc/)
 
-##User Manual
+## User Manual
 
 **Introduction**
 
