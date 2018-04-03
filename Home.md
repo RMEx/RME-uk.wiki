@@ -1,4 +1,4 @@
-#[![RMEx](http://rmex.github.io/images/rmex-shortcut.png)](http://rmex.github.io) RPG Maker Extender
+# [![RMEx](http://rmex.github.io/images/rmex-shortcut.png)](http://rmex.github.io) RPG Maker Extender
 
 **RME** is the **[Event Extender](http://funkywork.github.io/EE)**'s successor.
 It provides a collection of tools in order to support the customization of a RPGMaker project.
@@ -17,14 +17,14 @@ The big problem was that the name "Event Extender" was no longer relevant in fro
 
 ### Development team
 Contrarywise of the Event Extender, RME is the product of cooperation:
-*    **Grim**: Event Extender's founder and subsidiary developer
-*    **Nuki**: Project manager and main developer
-*    **Joke**: Bilou-mastering and main developer
-*    **Raho**: SDK's writer and subsidiary developer
-*    **Mspawn**: Subsidiary developer
-*    **Hiino**: Debugger and subsidiary developer (GUI)
-*    **Zangther**: Punctual developer (and potential developer of RMEPackage)
-*    **Zeus81**: Priceless help provider
-*    **Ulis**: Spelling mistakes checker
+- **Grim**: Event Extender's founder and subsidiary developer
+- **Nuki**: Project manager and main developer
+- **Joke**: Bilou-mastering and main developer
+- **Raho**: SDK's writer and subsidiary developer
+- **Mspawn**: Subsidiary developer
+- **Hiino**: Debugger and subsidiary developer (GUI)
+- **Zangther**: Punctual developer (and potential developer of RMEPackage)
+- **Zeus81**: Priceless help provider
+- **Ulis**: Spelling mistakes checker
 
-Without forgetting the external help of ParadoxII, Fabien, Siegfried, Testament, Ralph, Lidenvice, Spyrojojo, Avygeil, Roys, Gaetz, Amalrich Von Monesser, Hellper, Verehn, FalconPilote, Ibiky and all the Skype's group member having helped from near and far ! We apologize for forgotten guys, don't hesitate to mention it in order to extend this list !
+Without forgetting the external help of *ParadoxII*, *Fabien*, *Siegfried*, *Testament*, *Ralph*, *Lidenvice*, *Spyrojojo*, *Avygeil*, *Roys*, *Gaetz*, *Amalrich Von Monesser*, *Hellper*, *Verehn*, *FalconPilote*, *Ibiky* and all the Skype's group member having helped from near and far ! We apologize for forgotten guys, don't hesitate to mention it in order to extend this list !
